@@ -16,11 +16,11 @@
   #keyword { position:absolute; height:280px; top:120px; left:50px; right:50px; text-align:center;
              color:#fff; font-size:96px; font-weight:900; line-height:1.08;
              letter-spacing:1px; text-shadow:0 8px 0 rgba(0,0,0,.25); }
-  #caption { position:absolute; height:240px; top:1560px; left:60px; right:60px; text-align:center;
+  #caption { position:absolute; height:270px; top:1530px; left:60px; right:60px; text-align:center;
              background:rgba(5,15,25,.82); border-radius:36px; padding:34px 40px;
-             color:#fff; font-size:56px; font-weight:700; line-height:1.3; }
+             color:#fff; font-size:50px; font-weight:700; line-height:1.3; }
   #caption .word { opacity:.32; }
-  #hero { position:absolute; left:250px; top:620px; width:560px; height:800px; }
+  #hero { z-index:25; position:absolute; left:250px; top:620px; width:560px; height:800px; }
   .box { position:absolute; width:380px; height:260px; background:#92400e;
          border:12px solid #5b2c0c; border-radius:20px; color:#fde68a;
          font-size:52px; font-weight:900; display:flex; align-items:center;
@@ -30,21 +30,21 @@
           display:flex; flex-direction:column; align-items:center;
           justify-content:center; gap:18px; opacity:0;
           box-shadow:0 0 90px rgba(245,158,11,.0); }
-  #card .star { font-size:190px; color:#f59e0b; line-height:1; }
+  #card .star { font-size:190px; color:#b45309; line-height:1; }
   #card .label { font-size:46px; font-weight:900; color:#92400e; letter-spacing:3px; }
-  #stamp { position:absolute; right:70px; top:700px; font-size:110px; font-weight:900;
+  #stamp { position:absolute; right:36px; top:600px; font-size:92px; font-weight:900;
            color:#dc2626; border:14px solid #dc2626; border-radius:24px;
            padding:6px 34px; transform:rotate(-14deg); opacity:0;
            background:rgba(255,255,255,.25); }
   #brain { position:absolute; left:230px; top:380px; width:620px; opacity:0; }
-  #flagpole { position:absolute; right:170px; top:760px; width:22px; height:640px;
+  #flagpole { z-index:10; position:absolute; right:170px; top:760px; width:22px; height:640px;
               background:#e5e7eb; opacity:0; }
   #flagcloth { position:absolute; left:22px; top:0; width:230px; height:140px;
                background:#f97316; clip-path:polygon(0 0,100% 50%,0 100%); }
   #finishline { position:absolute; right:150px; top:1386px; width:120px; height:26px;
                 background:repeating-linear-gradient(90deg,#fff 0 30px,#111 30px 60px);
                 opacity:0; }
-  #fish { position:absolute; left:330px; top:1180px; width:460px; opacity:0; }
+  #fish { z-index:26; position:absolute; left:170px; top:1160px; width:540px; opacity:0; }
   .confetti { position:absolute; width:26px; height:40px; opacity:0; }
 </style>
 </head>
@@ -70,8 +70,8 @@
           stroke-width="11" fill="none" stroke-linecap="round"/>
   </svg>
 
-  <div id="card"><div class="star">&#9733;</div><div class="label">QUEST</div></div>
-  <div id="stamp">DONE</div>
+  <div id="card" data-layout-allow-occlusion style="z-index:20"><div class="star">&#9733;</div><div class="label">QUEST</div></div>
+  <div id="stamp" data-layout-allow-overlap data-layout-allow-occlusion style="z-index:30">DONE</div>
   <div id="flagpole"><div id="flagcloth"></div></div>
   <div id="finishline"></div>
 
@@ -94,11 +94,11 @@
           stroke-width="56" stroke-linecap="round"/>
   </svg>
 
-  <div class="box" id="box1" style="left:60px;top:0px">COURSE</div>
-  <div class="box" id="box2" style="left:430px;top:0px">COURSE</div>
-  <div class="box" id="box3" style="left:210px;top:0px">COURSE</div>
-  <div class="box" id="box4" style="left:560px;top:0px">COURSE</div>
-  <div class="box" id="box5" style="left:330px;top:0px">COURSE</div>
+  <div class="box" data-layout-allow-overlap id="box1" style="left:60px;top:0px">COURSE</div>
+  <div class="box" data-layout-allow-overlap id="box2" style="left:430px;top:0px">COURSE</div>
+  <div class="box" data-layout-allow-overlap id="box3" style="left:210px;top:0px">COURSE</div>
+  <div class="box" data-layout-allow-overlap id="box4" style="left:560px;top:0px">COURSE</div>
+  <div class="box" data-layout-allow-overlap id="box5" style="left:330px;top:0px">COURSE</div>
 
   <svg id="fish" viewBox="0 0 460 240">
     <path d="M60 120 Q190 10 340 120 Q190 230 60 120 Z" fill="#fb923c"/>
@@ -109,8 +109,9 @@
     <path d="M215 55 Q255 120 215 185" stroke="#ea580c" stroke-width="12" fill="none"/>
   </svg>
 
-  <div id="keyword" class="clip" data-start="0" data-duration="27.86" data-track-index="1"></div>
-  <div id="caption" class="clip" data-start="0" data-duration="27.86" data-track-index="2"></div>
+  <div id="keyword" class="clip" data-start="0" data-duration="27.86" data-track-index="1"><div id="kw-buried" style="position:absolute;left:0;right:0;top:0;opacity:0">STOP COLLECTING</div><div id="kw-card" style="position:absolute;left:0;right:0;top:0;opacity:0">FINISHING PROBLEM</div><div id="kw-brain" style="position:absolute;left:0;right:0;top:0;opacity:0">QUITTING IS NORMAL</div><div id="kw-run" style="position:absolute;left:0;right:0;top:0;opacity:0">ONE SMALL MISSION</div><div id="kw-done" style="position:absolute;left:0;right:0;top:0;opacity:0">REAL PROGRESS</div><div id="kw-pond" style="position:absolute;left:0;right:0;top:0;opacity:0">YOUR NEXT QUEST</div></div>
+  <div id="caption" class="clip" data-start="0" data-duration="27.86" data-track-index="2"><div id="cap-buried" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwburied0">Stop</span> <span class="word" id="cwburied1">collecting</span> <span class="word" id="cwburied2">courses</span> <span class="word" id="cwburied3">Start</span> <span class="word" id="cwburied4">finishing</span> <span class="word" id="cwburied5">quests</span></div><div id="cap-card" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwcard0">You</span> <span class="word" id="cwcard1">do</span> <span class="word" id="cwcard2">not</span> <span class="word" id="cwcard3">have</span> <span class="word" id="cwcard4">a</span> <span class="word" id="cwcard5">learning</span> <span class="word" id="cwcard6">problem</span> <span class="word" id="cwcard7">You</span> <span class="word" id="cwcard8">have</span> <span class="word" id="cwcard9">a</span> <span class="word" id="cwcard10">finishing</span> <span class="word" id="cwcard11">problem</span></div><div id="cap-brain" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwbrain0">Every</span> <span class="word" id="cwbrain1">unfinished</span> <span class="word" id="cwbrain2">course</span> <span class="word" id="cwbrain3">quietly</span> <span class="word" id="cwbrain4">teaches</span> <span class="word" id="cwbrain5">your</span> <span class="word" id="cwbrain6">brain</span> <span class="word" id="cwbrain7">one</span> <span class="word" id="cwbrain8">lesson</span> <span class="word" id="cwbrain9">quitting</span> <span class="word" id="cwbrain10">is</span> <span class="word" id="cwbrain11">normal</span></div><div id="cap-run" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwrun0">A</span> <span class="word" id="cwrun1">quest</span> <span class="word" id="cwrun2">is</span> <span class="word" id="cwrun3">different</span> <span class="word" id="cwrun4">One</span> <span class="word" id="cwrun5">small</span> <span class="word" id="cwrun6">mission</span> <span class="word" id="cwrun7">One</span> <span class="word" id="cwrun8">clear</span> <span class="word" id="cwrun9">finish</span> <span class="word" id="cwrun10">line</span> <span class="word" id="cwrun11">Done</span> <span class="word" id="cwrun12">today</span></div><div id="cap-done" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwdone0">not</span> <span class="word" id="cwdone1">someday</span> <span class="word" id="cwdone2">That</span> <span class="word" id="cwdone3">is</span> <span class="word" id="cwdone4">how</span> <span class="word" id="cwdone5">Self</span> <span class="word" id="cwdone6">Dev</span> <span class="word" id="cwdone7">Quest</span> <span class="word" id="cwdone8">works</span> <span class="word" id="cwdone9">Small</span> <span class="word" id="cwdone10">quests</span> <span class="word" id="cwdone11">Real</span> <span class="word" id="cwdone12">progress</span></div><div id="cap-pond" style="position:absolute;left:40px;right:40px;top:34px;opacity:0"><span class="word" id="cwpond0">Proof</span> <span class="word" id="cwpond1">you</span> <span class="word" id="cwpond2">can</span> <span class="word" id="cwpond3">finish</span> <span class="word" id="cwpond4">Your</span> <span class="word" id="cwpond5">next</span> <span class="word" id="cwpond6">quest</span> <span class="word" id="cwpond7">is</span> <span class="word" id="cwpond8">waiting</span></div></div>
+  <div class="confetti" id="cf0" style="background:#f59e0b;left:120px;top:430px"></div><div class="confetti" id="cf1" style="background:#22c55e;left:157px;top:430px"></div><div class="confetti" id="cf2" style="background:#38bdf8;left:194px;top:430px"></div><div class="confetti" id="cf3" style="background:#f472b6;left:231px;top:430px"></div><div class="confetti" id="cf4" style="background:#facc15;left:268px;top:430px"></div><div class="confetti" id="cf5" style="background:#f59e0b;left:305px;top:430px"></div><div class="confetti" id="cf6" style="background:#22c55e;left:342px;top:430px"></div><div class="confetti" id="cf7" style="background:#38bdf8;left:379px;top:430px"></div><div class="confetti" id="cf8" style="background:#f472b6;left:416px;top:430px"></div><div class="confetti" id="cf9" style="background:#facc15;left:453px;top:430px"></div><div class="confetti" id="cf10" style="background:#f59e0b;left:490px;top:430px"></div><div class="confetti" id="cf11" style="background:#22c55e;left:527px;top:430px"></div><div class="confetti" id="cf12" style="background:#38bdf8;left:564px;top:430px"></div><div class="confetti" id="cf13" style="background:#f472b6;left:601px;top:430px"></div><div class="confetti" id="cf14" style="background:#facc15;left:638px;top:430px"></div><div class="confetti" id="cf15" style="background:#f59e0b;left:675px;top:430px"></div><div class="confetti" id="cf16" style="background:#22c55e;left:712px;top:430px"></div><div class="confetti" id="cf17" style="background:#38bdf8;left:749px;top:430px"></div><div class="confetti" id="cf18" style="background:#f472b6;left:786px;top:430px"></div><div class="confetti" id="cf19" style="background:#facc15;left:823px;top:430px"></div><div class="confetti" id="cf20" style="background:#f59e0b;left:860px;top:430px"></div><div class="confetti" id="cf21" style="background:#22c55e;left:897px;top:430px"></div><div class="confetti" id="cf22" style="background:#38bdf8;left:934px;top:430px"></div><div class="confetti" id="cf23" style="background:#f472b6;left:131px;top:430px"></div><div class="confetti" id="cf24" style="background:#facc15;left:168px;top:430px"></div><div class="confetti" id="cf25" style="background:#f59e0b;left:205px;top:430px"></div>
   <audio id="voice" src="assets/voice.mp3" data-start="0" data-duration="27.86"
          data-track-index="3" data-volume="1"></audio>
 </div>
@@ -182,29 +183,24 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   tl.to(["#flagpole", "#finishline"], { opacity: 1, duration: .4 }, B.run.start + .5);
   for (let i = 0; i < 9; i++) {
     const t = B.run.start + .8 + i * .42;
-    tl.to("#leg-l", { rotation: i % 2 ? 26 : -26, transformOrigin: "228px 590px",
+    tl.to("#hero", { y: i % 2 ? -34 : 0, rotation: i % 2 ? 2.5 : -2.5,
                       duration: .21 }, t);
-    tl.to("#leg-r", { rotation: i % 2 ? -26 : 26, transformOrigin: "316px 590px",
-                      duration: .21 }, t);
-    tl.to("#arm-l", { rotation: i % 2 ? -22 : 22, transformOrigin: "172px 392px",
-                      duration: .21 }, t);
-    tl.to("#arm-r", { rotation: i % 2 ? 22 : -22, transformOrigin: "372px 392px",
-                      duration: .21 }, t);
-    tl.to("#hero", { y: i % 2 ? -26 : 0, duration: .21 }, t);
   }
-  tl.to("#hero", { x: 190, duration: 3.4, ease: "power1.inOut" }, B.run.start + .8);
+  tl.to("#hero", { rotation: 0, y: 0, duration: .2 }, B.run.start + 4.6);
+  tl.to("#hero", { x: 40, duration: 3.4, ease: "power1.inOut" }, B.run.start + .8);
   tl.fromTo("#flagcloth", { scaleX: .2, transformOrigin: "0 50%" },
     { scaleX: 1, duration: .4, ease: "back.out(2)" }, 17.4);
 
   // Beat done: cross, DONE stamp slams, confetti, jump
-  tl.to("#hero", { x: 300, duration: .7, ease: "power2.out" }, B.done.start);
+  tl.to("#hero", { x: 130, duration: .7, ease: "power2.out" }, B.done.start);
   tl.fromTo("#stamp", { opacity: 0, scale: 2.4 },
     { opacity: 1, scale: 1, duration: .32, ease: "power4.in" }, B.done.start + .5);
   for (let i = 0; i < 26; i++) {
     tl.fromTo("#cf" + i, { opacity: 1, y: 0, rotation: 0 },
       { y: 620 + (i % 5) * 70, x: ((i % 7) - 3) * 46,
         rotation: 260 + i * 23, opacity: 0, duration: 1.5,
-        ease: "power1.out" }, B.done.start + .55 + (i % 6) * .07);
+        ease: "power1.out", immediateRender: false },
+      B.done.start + .55 + (i % 6) * .07);
   }
   tl.to("#hero", { y: -150, scaleY: 1.06, duration: .34, ease: "power2.out",
                    transformOrigin: "50% 100%" }, B.done.start + 1.1);
@@ -216,7 +212,7 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   tl.to("#pond", { opacity: 1, duration: .7 }, B.pond.start);
   tl.to(["#flagpole", "#finishline", "#stamp"], { opacity: 0, duration: .5 },
         B.pond.start);
-  tl.to("#hero", { x: -60, y: -40, duration: .7 }, B.pond.start + .2);
+  tl.to("#hero", { x: -90, y: -40, duration: .7 }, B.pond.start + .2);
   tl.to("#card", { boxShadow: "0 0 130px rgba(245,158,11,.95)", duration: .6 },
         B.pond.start + .4);
   tl.set("#fish", { opacity: 1 }, 26.55);
