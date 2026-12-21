@@ -15,7 +15,7 @@ def run(video: Path) -> int:
     model_name = os.environ.get("WHISPER_MODEL", "small")
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segments, _info = model.transcribe(
-        str(audio), language=os.environ.get("WHISPER_LANGUAGE", "id"),
+        str(audio), language=os.environ.get("WHISPER_LANGUAGE") or None,
         word_timestamps=True)
     words, lines = [], []
     for seg in segments:
