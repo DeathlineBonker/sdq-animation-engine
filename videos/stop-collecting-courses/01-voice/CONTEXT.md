@@ -38,3 +38,9 @@ Mesin: TTS, log input persis, commit `output/voice.mp3`.
 | Input persis | log job sama persis dengan performance.md |
 | Separation | script.md tidak pernah dibaca TTS |
 | Kelengkapan | tidak ada baris hilang atau dobel |
+
+## Checklist gate (isi bukti, bukan klaim)
+- [ ] Script diapprove Henry sebelum TTS jalan
+- [ ] Voice didengar penuh lawan script, tidak ada kata hilang/dobel
+- [ ] Take terpilih dicatat; refine jeda/tempo bila ada
+- [ ] Henry approve voice di STATUS.md sebelum Words
