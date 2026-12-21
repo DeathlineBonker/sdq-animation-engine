@@ -15,9 +15,9 @@ def run(video: Path) -> int:
     voice_id = os.environ.get("ELEVENLABS_VOICE_ID")
     if not key or not voice_id:
         print("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID belum diisi"); return 1
-    f = video / "01_voice" / "performance.md"
+    f = video / "01-voice" / "input" / "performance.md"
     if not f.exists():
-        print("01_voice/performance.md belum ada"); return 1
+        print("01-voice/input/performance.md belum ada"); return 1
     text = f.read_text().strip()
     if not text:
         print("performance.md kosong"); return 1
@@ -30,7 +30,8 @@ def run(video: Path) -> int:
                  "Accept": "audio/mpeg"})
     with urllib.request.urlopen(req) as resp:
         audio = resp.read()
-    out = video / "01_voice" / "voice.mp3"
+    out = video / "01-voice" / "output" / "voice.mp3"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(audio)
     print(f"voice.mp3 ditulis ({len(audio)} byte). Dengar penuh sebelum Words.")
     return 0
