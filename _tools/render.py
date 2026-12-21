@@ -77,7 +77,7 @@ def render(video: Path) -> int:
     rc = _hf("check", str(scene))
     if rc != 0:
         return rc
-    frames_dir = out_dir / "frames"
+    frames_dir = scene / "frames"
     frames_dir.mkdir(parents=True, exist_ok=True)
     rc = _hf("snapshot", str(scene), "--frames", "1672",
              "--range", "0,27.86", "--output", str(frames_dir))
