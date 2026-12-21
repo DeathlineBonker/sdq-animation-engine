@@ -29,6 +29,30 @@ def cmd_new(name: str) -> int:
     return 0
 
 
+GATE = {"voice": "Brief/Script", "words": "1 Voice",
+        "build": "3 Cues", "stills": "3 Cues", "render": "4 Scene"}
+
+
+def gate_ok(video: Path, cmd: str) -> bool:
+    """Mesin membaca STATUS.md: stage sebelumnya harus diapprove."""
+    row = GATE.get(cmd)
+    if not row:
+        return True
+    f = video / "STATUS.md"
+    if not f.is_file():
+        print(f"STATUS.md belum ada; gate {row} tidak bisa dicek")
+        return False
+    for line in f.read_text().splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 2 and cells[0] == row:
+            if cells[1] == "diapprove":
+                return True
+            print(f"gate belum lewat: {row} berstatus {cells[1]} di STATUS.md")
+            return False
+    print(f"baris {row} tidak ada di STATUS.md")
+    return False
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__); return 2
@@ -41,6 +65,8 @@ def main(argv):
         video = (ROOT / argv[2]).resolve() if not Path(argv[2]).is_absolute() else Path(argv[2])
         if not video.is_dir():
             print(f"folder video tidak ada: {video}"); return 1
+        if cmd != "status" and not gate_ok(video, cmd):
+            return 1
         if cmd == "build":
             import build_scene; return build_scene.run(video)
         if cmd == "status":
