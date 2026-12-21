@@ -1,0 +1,72 @@
+name: render-human-weapon
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "contents/human-weapon-id/**"
+      - ".github/workflows/render-human-weapon.yml"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { n: "01", start: "0", end: "16.3" }
+          - { n: "02", start: "16.3", end: "40" }
+          - { n: "03", start: "40", end: "66.7" }
+          - { n: "04", start: "66.7", end: "97.9" }
+          - { n: "05", start: "97.9", end: "111.7" }
+          - { n: "06", start: "111.7", end: "124.9" }
+          - { n: "07", start: "124.9", end: "136.4" }
+          - { n: "08", start: "136.4", end: "151.8" }
+          - { n: "09", start: "151.8", end: "163.8" }
+          - { n: "10", start: "163.8", end: "174" }
+          - { n: "11", start: "174", end: "187.5" }
+          - { n: "12", start: "187.5", end: "196.9" }
+          - { n: "13", start: "196.9", end: "211.6" }
+          - { n: "14", start: "211.6", end: "229.4" }
+          - { n: "15", start: "229.4", end: "233.72" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install deps
+        working-directory: contents/human-weapon-id
+        run: npm install --no-audit --no-fund
+      - name: Ensure browser for hyperframes
+        working-directory: contents/human-weapon-id
+        run: ./node_modules/.bin/hyperframes browser ensure || true
+      - name: Render chunk ${{ matrix.n }}
+        working-directory: contents/human-weapon-id
+        run: node render-chunk.mjs ${{ matrix.start }} ${{ matrix.end }} chunk-${{ matrix.n }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.n }}
+          path: contents/human-weapon-id/chunk-${{ matrix.n }}.mp4
+          if-no-files-found: error
+
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+      - name: Concat chunks
+        run: |
+          ls -la chunks
+          for f in $(ls chunks/chunk-*.mp4 | sort); do echo "file '$PWD/$f'" >> chunks.txt; done
+          cat chunks.txt
+          ffmpeg -y -f concat -safe 0 -i chunks.txt -c copy final-silent.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 final-silent.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-silent
+          path: final-silent.mp4
+          if-no-files-found: error
