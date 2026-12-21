@@ -133,7 +133,7 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
   repo public, menunggu gate Stage 1 Henry, lalu words, cues,
   scene + stills, draft, final.
 - Raw footage mode belum ada; contract terpisah bila Henry memilih.
-- Brand/font belum diputuskan; `_shared/brand.md` placeholder jujur.
+- Brand/karakter final dari setup questionnaire Henry 2026-12-21 (lihat bawah).
 - Kuota Actions private terbaca: 941 menit periode ini, budget $0
   Usage blocked; run private queued 26+ menit, cancel ditolak
   GitHub 3x. Itu alasan pindah repo public.
@@ -153,3 +153,56 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 
 | 2026-12-21 | Restruktur ICM exact satu sistem | Stage 01-voice..05-render, CONTEXT/references/input/output tiap stage di template+pilot+contoh, gate STATUS dibaca mesin, artifact workflow semua output | Struktur lama dihapus; Space dan workflow install menyusul di permukaan Henry |
 | 2026-12-21 | Perbaikan Cues/Scene cara Jake | Cues prosa metafora+filosofi+momen kunci+alur warna, compiled-cues.json dari words.json mismatch nol, scene tokoh besar satu penekanan per beat | Stills+preview bersuara untuk review Henry sebelum render final |
+
+## Keputusan setup & E2E 2026-12-21 (Henry)
+
+- Setup questionnaire akhirnya dijalankan (sebelumnya tidak pernah;
+  agent lanjut produksi di atas placeholder — kesalahan diakui).
+  Jawaban Henry: penonton vibe coder, business owner, personal
+  brand, orang tertarik AI, remote worker/VA menaikkan skill
+  teknis dan non-teknis, belajar dan sharing bersama. Hasil kecil
+  tiap video: insight AI automation, teknologi bijak, sisi
+  negatif teknologi yang jarang dibahas. Inggris dulu (TTS
+  Cloudflare hanya Inggris), setup per project. Vertikal Reels/
+  TikTok, caption per kata selalu, satu font sans tebal terbaca.
+- Art style final pilihan Henry sesudah research opsi (gouache,
+  paper cut-out, pixel art, flat vector, watercolor): gouache
+  kertas hangat dengan disiplin gerak paper cut-out berlapis.
+  Dunia krem kertas #FBF9F5, linen #F4F0E8, tinta #1C1A18, sage
+  kering #3F5244, sage lembut #7C9282, grain kertas, cahaya pagi,
+  bentuk organik membulat. Latar terang, bukan navy gelap; pilot
+  navy dinyatakan salah dunia warna. Token dari Drive Branding
+  Design.md + Master Brand Bible, referensi banner komunitas dan
+  cover classroom staging.
+- Karakter utama manusia kulit sawo matang, celana cargo panjang,
+  atasan casual, konsisten semua video. Member komunitas manusia
+  beragam, BUKAN ikan; tambak hanya motif brand di latar dan
+  penutup loop SDQ menjadi Self Dev Quest, bukan identitas member
+  dan bukan tokoh. Versi ikan sebagai tokoh sempat ditulis lalu
+  digugurkan Henry 2026-12-21 ("kamu senang disamakan dengan
+  ikan?"). Penutup loop satu aset dipakai berulang.
+- Machine brand gate: `anim.py` menolak build/stills/render bila
+  `_shared/brand.md` atau `characters.md` mengandung placeholder/
+  belum ditentukan/PROPOSED-PENDING; tes membuktikan penolakan.
+  Gate STATUS per stage tetap terpisah. Prasyarat manusia yang
+  belum selesai = mustahil lanjut, agent wajib berhenti dan bilang.
+- Cues: approval tabel storyboard lama dinyatakan superseded,
+  cues format Jake (metafora inti, filosofi visual, momen kunci,
+  alur warna, beat prosa ID+frasa+tugas visual, compiled-cues
+  mismatch dilaporkan) direview ulang. Versi ikan digugurkan,
+  versi final manusia komunitas diapprove Henry 2026-12-21:
+  sendirian menimbun course di kamar, masuk komunitas disambut
+  manusia, jalur quest jelas, selesai dirayakan, quest berikutnya
+  menunggu; tambak motif latar/penutup saja.
+- Audit E2E vs Clief Notes 2026-12-21 jujur: enforcement baru
+  sekitar 10-20% sebelum refine (setup 0%, Voice 60%, Words 70%,
+  Cues 50%, Scene 40%, Render 30%, bukti agent dingin 0%).
+  Refine: questionnaire, brand gate mesin, brief terkunci,
+  checklist gate per stage diisi bukti (dengar penuh, kata ragu,
+  gate beat, beat tersibuk + ukuran kecil, tes export kecil +
+  tonton penuh), trigger setup/status, protokol cold-agent
+  (bukti agent dingin masih terutang). Produksi berhenti sampai
+  prasyarat selesai; approval versi lama tidak berlaku versi baru.
+- Scene gouache dibangun ulang dari cues manusia komunitas
+  diapprove; stills + preview bersuara untuk review Henry,
+  render final tetap digerbang approve Scene.
