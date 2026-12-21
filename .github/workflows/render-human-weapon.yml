@@ -37,12 +37,23 @@ jobs:
       - name: Install deps
         working-directory: contents/human-weapon-id
         run: npm install --no-audit --no-fund
+      - name: Install Chrome system deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg > /dev/null 2>&1 || sudo apt-get install -y libnss3 libgbm1 libasound2 ffmpeg
       - name: Ensure browser for hyperframes
         working-directory: contents/human-weapon-id
-        run: ./node_modules/.bin/hyperframes browser ensure || true
+        run: |
+          ./node_modules/.bin/hyperframes --version || true
+          ./node_modules/.bin/hyperframes browser ensure 2>&1 | tee browser-ensure.log || true
+          ls -la scene
       - name: Render chunk ${{ matrix.n }}
         working-directory: contents/human-weapon-id
-        run: node render-chunk.mjs ${{ matrix.start }} ${{ matrix.end }} chunk-${{ matrix.n }}.mp4
+        run: node render-chunk.mjs ${{ matrix.start }} ${{ matrix.end }} chunk-${{ matrix.n }}.mp4 2>&1 | tee render-${{ matrix.n }}.log; test -f chunk-${{ matrix.n }}.mp4
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: log-${{ matrix.n }}
+          path: contents/human-weapon-id/*.log
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.n }}
