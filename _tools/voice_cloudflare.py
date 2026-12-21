@@ -11,12 +11,12 @@ import urllib.request
 from pathlib import Path
 
 
-def extract_performance_text(script: str) -> str:
-    """Teks performa didahulukan; catatan miring _..._ tidak dibaca."""
-    m = (re.search(r"## Teks performa[^\n]*\n(.+)", script, re.S)
-         or re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S))
-    text = (m.group(1) if m else script).strip()
-    return re.sub(r"^_.*?_\s*$", "", text, flags=re.M | re.S).strip()
+def read_performance_text(video: Path) -> str:
+    """performance.md dibaca utuh persis; script.md tidak pernah dibaca TTS."""
+    f = video / "01_voice" / "performance.md"
+    if not f.exists():
+        raise FileNotFoundError("01_voice/performance.md belum ada")
+    return f.read_text().strip()
 
 
 def run(video: Path) -> int:
@@ -24,10 +24,13 @@ def run(video: Path) -> int:
     token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account or not token:
         print("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN belum diisi"); return 1
-    script = (video / "01_voice" / "script.md").read_text()
-    text = extract_performance_text(script)
+    try:
+        text = read_performance_text(video)
+    except FileNotFoundError as e:
+        print(e); return 1
     if not text:
-        print("teks final script kosong"); return 1
+        print("performance.md kosong"); return 1
+    print("INPUT TTS PERSIS:\n" + text)
     req = urllib.request.Request(
         f"https://api.cloudflare.com/client/v4/accounts/{account}"
         "/ai/run/@cf/deepgram/aura-2-en",
