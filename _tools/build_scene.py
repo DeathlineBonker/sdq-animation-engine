@@ -1,9 +1,9 @@
 """Bangun data timing scene dari words.json + cues.md (mekanis, akurat).
 
 Caption dan beat di scene TIDAK dibakar manual: alat ini membaca
-02_transcript/words.json (timing per kata dari voice) dan
-03_cues/cues.md (storyboard per beat), lalu menulis blok JSON di
-antara penanda TIMING-DATA di 04_scene/index.html.
+02-words/output/words.json (timing per kata dari voice) dan
+03-cues/output/cues.md (storyboard per beat), lalu menulis blok JSON di
+antara penanda TIMING-DATA di 04-scene/output/index.html.
 """
 import json
 import re
@@ -31,8 +31,8 @@ def parse_cues(text: str) -> list:
 
 
 def build(video: Path) -> dict:
-    words = json.loads((video / "02_transcript" / "words.json").read_text())
-    beats = parse_cues((video / "03_cues" / "cues.md").read_text())
+    words = json.loads((video / "02-words" / "output" / "words.json").read_text())
+    beats = parse_cues((video / "03-cues" / "output" / "cues.md").read_text())
     if not words:
         raise SystemExit("words.json kosong")
     if not beats:
@@ -43,10 +43,10 @@ def build(video: Path) -> dict:
 
 def run(video: Path) -> int:
     data = build(video)
-    scene = video / "04_scene" / "index.html"
+    scene = video / "04-scene" / "output" / "index.html"
     html = scene.read_text()
     if BEGIN not in html or END not in html:
-        print("penanda TIMING-DATA tidak ada di 04_scene/index.html"); return 1
+        print("penanda TIMING-DATA tidak ada di 04-scene/output/index.html"); return 1
     block = BEGIN + "\nconst TIMING = " + json.dumps(data) + ";\n" + END
     html = re.sub(re.escape(BEGIN) + r".*?" + re.escape(END), block, html, flags=re.S)
     html = re.sub(r'(id="root"[^>]*data-duration=")[\d.]+(")',
