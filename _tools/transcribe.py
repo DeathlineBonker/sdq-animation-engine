@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def run(video: Path) -> int:
-    audio = video / "01_voice" / "voice.mp3"
+    audio = video / "01-voice" / "output" / "voice.mp3"
     if not audio.is_file():
         print(f"tidak ada {audio}"); return 1
     from faster_whisper import WhisperModel
@@ -23,7 +23,7 @@ def run(video: Path) -> int:
         for w in seg.words or []:
             words.append({"word": w.word.strip(),
                           "start": round(w.start, 3), "end": round(w.end, 3)})
-    out = video / "02_transcript"
+    out = video / "02-words" / "output"
     out.mkdir(parents=True, exist_ok=True)
     (out / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=2))
     (out / "transcript.md").write_text(
