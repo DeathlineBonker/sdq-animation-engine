@@ -36,3 +36,9 @@ Mesin: transkripsi faster-whisper, tulis transcript + words.json.
 | Timing urut | start tiap kata naik dan start < end |
 | Separation | transcript manusia dan words.json mesin file terpisah |
 | Sumber | timing dari voice.mp3 yang diapprove, bukan ditebak |
+
+## Checklist gate (isi bukti, bukan klaim)
+- [ ] Daftar kata ragu dan timing mencurigakan disajikan ke Henry
+- [ ] Transcript dibaca sambil mendengar voice terpilih
+- [ ] Nama dan istilah benar; timing tetap dari rekaman asli
+- [ ] Henry approve words di STATUS.md sebelum Cues
