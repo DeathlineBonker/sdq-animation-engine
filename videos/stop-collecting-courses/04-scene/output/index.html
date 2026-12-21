@@ -125,26 +125,34 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   const tl = gsap.timeline({ paused: true });
   const bgColors = { buried:"#10233a", card:"#122c47", brain:"#1b2440",
                      run:"#0f3524", done:"#274d1d", pond:"#0c3a54" };
-  TIMING.beats.forEach(b => {
-    tl.to("#bg", { backgroundColor: bgColors[b.cue] || "#10233a",
-                   duration: 0.6 }, b.start);
-    tl.call(() => {}, [], b.start);
-    tl.set("#keyword", { textContent: b.onscreen }, b.start);
-    tl.fromTo("#keyword", { opacity: 0, y: -50, scale: .92 },
-      { opacity: 1, y: 0, scale: 1, duration: .45, ease: "back.out(1.6)" }, b.start);
-    tl.to("#keyword", { opacity: 0, duration: .3 }, Math.max(b.start, b.end - .3));
-  });
-  // captions: words of current beat, highlight as spoken
+  // Keyword + caption per beat built at load (deterministic on seek,
+  // no timeline callbacks), toggled by the timeline.
+  const kwBox = document.getElementById("keyword");
   const cap = document.getElementById("caption");
   TIMING.beats.forEach(b => {
+    const kw = document.createElement("div");
+    kw.id = "kw-" + b.cue; kw.textContent = b.onscreen;
+    kw.style.cssText = "position:absolute;left:0;right:0;top:0;opacity:0";
+    kwBox.appendChild(kw);
     const ws = TIMING.words.filter(w => w.start >= b.start - .01 && w.start < b.end - .01);
-    tl.call(() => {
-      cap.innerHTML = ws.map((w, i) =>
-        '<span class="word" id="cw' + b.cue + i + '">' + w.word + "</span>").join(" ");
-    }, [], b.start);
+    const line = document.createElement("div");
+    line.id = "cap-" + b.cue;
+    line.style.cssText = "position:absolute;left:40px;right:40px;top:34px;opacity:0";
+    line.innerHTML = ws.map((w, i) =>
+      '<span class="word" id="cw' + b.cue + i + '">' + w.word + "</span>").join(" ");
+    cap.appendChild(line);
+    tl.to("#bg", { backgroundColor: bgColors[b.cue] || "#10233a",
+                   duration: 0.6 }, b.start);
+    tl.fromTo("#kw-" + b.cue, { opacity: 0, y: -50, scale: .92 },
+      { opacity: 1, y: 0, scale: 1, duration: .45, ease: "back.out(1.6)" }, b.start);
+    tl.to("#kw-" + b.cue, { opacity: 0, duration: .3 },
+          Math.max(b.start, b.end - .3));
+    tl.set("#cap-" + b.cue, { opacity: 1 }, b.start);
+    tl.set("#cap-" + b.cue, { opacity: 0 }, b.end);
     ws.forEach((w, i) => tl.to("#cw" + b.cue + i,
       { opacity: 1, duration: .08 }, w.start));
   });
+  cap.style.minHeight = "190px";
 
   // Beat buried: big boxes fall and bury hero, stop at "Stop" decision
   const falls = [["#box1", 880, -8, 0.0], ["#box2", 900, 6, 0.35],
