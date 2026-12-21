@@ -1,0 +1,20 @@
+name = "sdq-studio-gateway"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "DeathlineBonker"
+GITHUB_REPO = "sdq-animation-engine"
+WORKFLOW_FILE = "animation.yml"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sdq-studio"
+database_id = "REPLACE_AFTER_CREATE"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "sdq-studio-media"
+
+[ai]
+binding = "AI"

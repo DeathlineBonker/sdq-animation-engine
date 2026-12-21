@@ -144,3 +144,5 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 | 2026-12-21 | Audit setup vs workflow | 6 lubang: template caption, cues tipis, stills tetap, status tak di disk, tanpa rig, draft=final | Contract perbaikan dieksekusi, test 5/5 |
 | 2026-12-21 | Pilot Inggris voice Aura di repo private | Queued 26+ menit, kuota habis budget $0 | Pindah repo public khusus mesin |
 | 2026-12-21 | Repo public sdq-animation-engine + voice | Job langsung jalan, 401 salah transkripsi secret, token di-roll, sukses 1m9s, voice 28,7s LFS | Gate Stage 1 Henry; secret disalin = titik gagal berulang |
+
+| 2026-12-21 | Research Space kolaborasi + Fase 0+1 | Doable: Worker gateway pemegang secret, GitHub Actions mesin, Space papan stage; Telegram pintu berikutnya | Contract gateway dieksekusi |
