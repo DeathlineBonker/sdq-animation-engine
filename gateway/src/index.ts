@@ -8,7 +8,7 @@ export interface Env {
 }
 
 const json = (o: unknown, s = 200) =>
-  new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,PUT,POST,OPTIONS" } });
+  new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "access-control-allow-origin": "*", "access-control-allow-headers": "authorization,content-type", "access-control-allow-methods": "GET,PUT,POST,DELETE,OPTIONS" } });
 
 function gh(env: Env, path: string, init: RequestInit = {}) {
   return fetch(`https://api.github.com${path}`, {
@@ -84,6 +84,20 @@ export default {
       const out: any = await r.json().catch(() => ({}));
       if (!r.ok) return json({ error: "github write", status: r.status, detail: out.message }, 502);
       return json({ ok: true, commit: out.commit?.sha, url: out.commit?.html_url });
+    }
+
+    if (url.pathname === "/file" && req.method === "DELETE") {
+      const path = url.searchParams.get("path") || "";
+      if (!path) return json({ error: "path" }, 400);
+      const cur = await gh(env, `${repo(env)}/contents/${path}`);
+      if (!cur.ok) return json({ error: "not found" }, 404);
+      const sha = (await cur.json() as any).sha;
+      const r = await gh(env, `${repo(env)}/contents/${path}`, {
+        method: "DELETE",
+        body: JSON.stringify({ message: `studio: hapus ${path}`, sha }),
+      });
+      if (!r.ok) return json({ error: "github delete", status: r.status }, 502);
+      return json({ ok: true });
     }
 
     if (url.pathname === "/job" && req.method === "POST") {
