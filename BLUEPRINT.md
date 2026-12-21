@@ -120,12 +120,19 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 
 ## Status eksperimen sekarang
 
-- Pilot `stop-collecting-courses`: brief/script Inggris diapprove,
-  menunggu voice Aura (gate Stage 1), lalu words, cues, scene +
-  stills, draft, final. Semua file di `videos/stop-collecting-courses/`.
+- Arsitektur dua repo (Henry, 2026-12-21): `sdq-animation-engine`
+  PUBLIC = mesin + semua video publik (promosi/personal branding),
+  runner 4 CPU gratis tanpa batas menit. `sdq-animation-workspace`
+  private = asset belum terbit/klien + blueprint. Secret tidak
+  pernah masuk repo mana pun.
+- Pilot `stop-collecting-courses`: voice Aura jadi 28,7 detik di
+  repo public, menunggu gate Stage 1 Henry, lalu words, cues,
+  scene + stills, draft, final.
 - Raw footage mode belum ada; contract terpisah bila Henry memilih.
 - Brand/font belum diputuskan; `_shared/brand.md` placeholder jujur.
-- Kuota Actions akun Henry belum dibaca dari akunnya langsung.
+- Kuota Actions private terbaca: 941 menit periode ini, budget $0
+  Usage blocked; run private queued 26+ menit, cancel ditolak
+  GitHub 3x. Itu alasan pindah repo public.
 
 ## Log eksperimen
 
@@ -135,4 +142,5 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 | 2026-12-21 | Riset HyperFrames vs Remotion vs canvas vs native | HyperFrames paling pas untuk Actions + agent | Pakai HyperFrames Stage 4-5 |
 | 2026-12-21 | Fondasi 37 file + render contoh di Actions | Hijau 1m51s, artifact + LFS commit-back | Pipa terbukti, standar visual ditolak |
 | 2026-12-21 | Audit setup vs workflow | 6 lubang: template caption, cues tipis, stills tetap, status tak di disk, tanpa rig, draft=final | Contract perbaikan dieksekusi, test 5/5 |
-| 2026-12-21 | Pilot Inggris voice Aura | Script approve, job voice queued | Gate Stage 1 menunggu voice |
+| 2026-12-21 | Pilot Inggris voice Aura di repo private | Queued 26+ menit, kuota habis budget $0 | Pindah repo public khusus mesin |
+| 2026-12-21 | Repo public sdq-animation-engine + voice | Job langsung jalan, 401 salah transkripsi secret, token di-roll, sukses 1m9s, voice 28,7s LFS | Gate Stage 1 Henry; secret disalin = titik gagal berulang |
