@@ -1,0 +1,38 @@
+[
+  {
+    "cue": "buried",
+    "start": 0.0,
+    "end": 3.54,
+    "said": "Stop collecting courses. Start finishing quests."
+  },
+  {
+    "cue": "card",
+    "start": 3.54,
+    "end": 7.92,
+    "said": "You do not have a learning problem. You have a finishing problem."
+  },
+  {
+    "cue": "brain",
+    "start": 7.92,
+    "end": 13.24,
+    "said": "Every unfinished course quietly teaches your brain one lesson: quitting is normal."
+  },
+  {
+    "cue": "run",
+    "start": 13.24,
+    "end": 18.22,
+    "said": "A quest is different. One small mission. One clear finish line. Done today,"
+  },
+  {
+    "cue": "done",
+    "start": 18.22,
+    "end": 23.88,
+    "said": "not someday. That is how Self Dev Quest works. Small quests. Real progress."
+  },
+  {
+    "cue": "pond",
+    "start": 23.88,
+    "end": 27.46,
+    "said": "Proof you can finish. Your next quest is waiting."
+  }
+]
