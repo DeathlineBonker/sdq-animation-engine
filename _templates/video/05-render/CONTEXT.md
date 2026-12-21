@@ -37,3 +37,9 @@ Mesin: render MP4 + salinan kecil, verifikasi FFprobe, commit.
 | Stream lengkap | ada video dan audio, durasi sesuai voice |
 | Ditonton penuh | manusia menonton di luar preview dengan suara |
 | Perbaikan benar | masalah diperbaiki di stage pemiliknya |
+
+## Checklist gate (isi bukti, bukan klaim)
+- [ ] Tes export kecil lulus sebelum render penuh
+- [ ] MP4 final ditonton penuh dengan suara termasuk akhir
+- [ ] Perbedaan preview vs MP4 dilaporkan titik pertamanya
+- [ ] MP4 utama + salinan kecil ada; Henry approve final
