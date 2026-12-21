@@ -53,18 +53,36 @@ class TestWorkspace(unittest.TestCase):
             (video / "02-words/output/words.json").write_text(
                 (ROOT / "tests/fixtures/words.json").read_text())
             (video / "03-cues/output/cues.md").write_text(
-                "# Cues\n\n| Waktu | Kata pemicu | Adegan | Aksi | Kamera | Transisi | Teks layar |\n"
-                "|---|---|---|---|---|---|---|\n"
-                "| 0.0–2.0 | Satu | tokoh | kotak jatuh | zoom | cut | SATU IDE |\n"
-                "| 2.5–6.0 | yang | tokoh | berlari | pan | cut | MENANG |\n")
+                "# Cues\n\n"
+                '## Beat: satu — "Satu ide kecil"\n\n'
+                "Tokoh muncul besar. Teks layar: SATU IDE\n\n"
+                '## Beat: menang — "yang jelas menang"\n\n'
+                "Tokoh berlari. Teks layar: MENANG\n")
             self.assertEqual(build_scene.run(video), 0)
             html = (video / "04-scene/output/index.html").read_text()
             self.assertIn('"word": "menang"', html)
             self.assertIn('"onscreen": "MENANG"', html)
+            compiled = json.loads(
+                (video / "03-cues/output/compiled-cues.json").read_text())
+            self.assertEqual([c["cue"] for c in compiled],
+                             ["satu", "menang"])
+            self.assertEqual(compiled[0]["start"], 0.5)
+            self.assertEqual(compiled[0]["end"], 2.5)
+            self.assertEqual(compiled[1]["end"], 5.1)
             self.assertTrue((video / "STATUS.md").is_file())
             import render
             self.assertEqual(render.beat_times(video),
-                             [0.05, 1.0, 1.95, 2.55, 4.25, 5.95])
+                             [0.55, 1.5, 2.45, 2.55, 3.8, 5.05])
+
+    def test_cues_mismatch_fails_loudly(self):
+        import build_scene
+        words = json.loads((ROOT / "tests/fixtures/words.json").read_text())
+        beats = build_scene.parse_cues(
+            '## Beat: x — "frasa yang tidak ada"\n\nTokoh diam.\n')
+        with self.assertRaises(SystemExit) as cm:
+            build_scene.compile_cues(beats, words)
+        self.assertIn("MISMATCH", str(cm.exception))
+        self.assertIn("frasa yang tidak ada", str(cm.exception))
 
     def test_performance_file_read_exactly(self):
         # Separation: TTS membaca performance.md utuh, script.md tidak pernah.
