@@ -206,3 +206,9 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 - Scene gouache dibangun ulang dari cues manusia komunitas
   diapprove; stills + preview bersuara untuk review Henry,
   render final tetap digerbang approve Scene.
+
+## Koreksi standar 2026-12-21: pixel, bukan gouache
+Semua penyebutan gouache di atas superseded. Standar final:
+_shared/visual-standard.md — fixed karakter sprite dan aturan,
+dynamic lingkungan/background per konten, tanpa pond,
+fokus konten. Beat pixel v9 disetujui Henry.
