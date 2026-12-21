@@ -1,21 +1,19 @@
-# Karakter & Gaya Bersama
+# Karakter & Gaya Bersama — Setup Henry (diapprove 2026-12-21)
 
 Satu definisi dipakai ulang semua video supaya gaya konsisten.
-Placeholder sampai brand Henry diputuskan di `brand.md`.
+Gaya gambar final mengikuti `brand.md`: gouache kertas hangat,
+gerak paper cut-out berlapis.
 
-## Tokoh Quest (utama)
+## Tokoh utama
+- Manusia, kulit sawo matang, celana cargo panjang, atasan
+  casual, sekeren mungkin dalam gaya ilustrasi brand.
+- Satu karakter konsisten semua video; ganti hanya lewat file
+  ini + brand.md, bukan per video.
+- Gerakan wajib: jalan, lari, lompat, idle bernapas, ekspresi
+  mata/mulut berubah per beat.
 
-- Bentuk: vektor flat sederhana, kepala bulat, badan kapsul,
-  ransel quest di punggung, kaki dua garis yang bisa siklus lari.
-- Gerakan wajib: idle bernapas (squash halus), jalan/lari dengan
-  siklus kaki + ayunan lengan, lompat squash-and-stretch,
-  ekspresi mata/mulut berubah per beat.
-- Warna: badan krem, ransel oker, aksen gelap untuk outline.
-  Ganti hanya lewat file ini + brand.md, bukan per video.
-
-## Elemen berulang
-
-- Kartu quest bercahaya, bendera finish, cap DONE, kotak course,
-  tambak + ikan kecil untuk penutup brand.
-- Caption per kata kecil di zona aman bawah; teks besar hanya
-  kata kunci beat, bukan seluruh naskah.
+## Pendamping dan elemen berulang
+- Ikan tambak: pendamping dan tanda tangan brand, bukan tokoh
+  utama. Tambak untuk penutup loop SDQ menjadi Self Dev Quest.
+- Kartu quest, bendera finish, cap DONE, kotak course.
+- Caption per kata zona aman bawah; teks besar hanya kata kunci.
