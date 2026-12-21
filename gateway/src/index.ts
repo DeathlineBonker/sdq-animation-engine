@@ -73,13 +73,13 @@ export default {
     }
 
     if (url.pathname === "/file" && req.method === "PUT") {
-      const { path, content, message } = await req.json() as any;
-      if (!path || typeof content !== "string") return json({ error: "path/content" }, 400);
+      const { path, content, contentBase64, message } = await req.json() as any;
+      if (!path || (typeof content !== "string" && typeof contentBase64 !== "string")) return json({ error: "path/content" }, 400);
       const cur = await gh(env, `${repo(env)}/contents/${path}`);
       const sha = cur.ok ? (await cur.json() as any).sha : undefined;
       const r = await gh(env, `${repo(env)}/contents/${path}`, {
         method: "PUT",
-        body: JSON.stringify({ message: message || `studio: ${path}`, content: b64(content), sha }),
+        body: JSON.stringify({ message: message || `studio: ${path}`, content: typeof contentBase64 === "string" ? contentBase64 : b64(content), sha }),
       });
       const out: any = await r.json().catch(() => ({}));
       if (!r.ok) return json({ error: "github write", status: r.status, detail: out.message }, 502);
