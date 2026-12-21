@@ -11,10 +11,6 @@ Your next quest is waiting.
 
 ## Teks performa (yang dibaca Aura)
 
-_Tanda baca = panduan jeda: koma/titik jeda pendek, `...` jeda
-panjang, `. . .` jeda hening, strip jeda tambahan, kutip penekanan.
-Ditulis seperti naskah presenter, bukan plain text._
-
 Stop collecting courses. . . Start finishing quests.
 You do not have a learning problem. . . You have a "finishing" problem.
 Every unfinished course, quietly teaches your brain one lesson... quitting is normal.

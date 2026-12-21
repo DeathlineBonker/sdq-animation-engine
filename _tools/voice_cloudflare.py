@@ -11,17 +11,21 @@ import urllib.request
 from pathlib import Path
 
 
+def extract_performance_text(script: str) -> str:
+    """Teks performa didahulukan; catatan miring _..._ tidak dibaca."""
+    m = (re.search(r"## Teks performa[^\n]*\n(.+)", script, re.S)
+         or re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S))
+    text = (m.group(1) if m else script).strip()
+    return re.sub(r"^_.*?_\s*$", "", text, flags=re.M | re.S).strip()
+
+
 def run(video: Path) -> int:
     account = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
     token = os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account or not token:
         print("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN belum diisi"); return 1
     script = (video / "01_voice" / "script.md").read_text()
-    # Teks performa didahulukan: tanda bacanya panduan jeda Aura.
-    m = (re.search(r"## Teks performa[^\n]*\n(.+)", script, re.S)
-         or re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S))
-    text = (m.group(1) if m else script).strip()
-    text = re.sub(r"^_.*_$\n?", "", text, flags=re.M).strip()
+    text = extract_performance_text(script)
     if not text:
         print("teks final script kosong"); return 1
     req = urllib.request.Request(
