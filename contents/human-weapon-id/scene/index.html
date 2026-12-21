@@ -1,0 +1,320 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>*{margin:0;box-sizing:border-box}body{overflow:hidden;background:#16211C;font-family:Georgia,serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+canvas{position:absolute;inset:0}
+#title{position:absolute;top:150px;left:40px;width:1000px;text-align:center;font-size:104px;font-weight:bold;line-height:1.08;z-index:3;text-shadow:0 6px 34px rgba(0,0,0,.35)}
+#sub{position:absolute;top:445px;left:190px;width:700px;text-align:center;font-size:40px;letter-spacing:3px;z-index:3;font-family:monospace;color:#FBF9F5;background:rgba(22,33,28,.62);padding:14px 10px;border-radius:999px}
+#caption{position:absolute;bottom:190px;left:60px;width:960px;text-align:center;font-size:64px;font-weight:bold;line-height:1.25;z-index:3;padding:26px 30px;border-radius:28px;background:rgba(22,33,28,.72);color:#FBF9F5}
+#caption .on{color:#E8C87A}
+#brand{position:absolute;bottom:70px;left:0;width:1080px;text-align:center;font-size:38px;letter-spacing:8px;z-index:3;font-family:monospace;opacity:.85}</style>
+<script src="gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+</head><body>
+<div id="stage" data-composition-id="human-weapon-id" data-width="1080" data-height="1920" data-duration="233.72" data-fps="30">
+<div id="title"></div><div id="sub"></div><div id="caption"></div><div id="brand">ILHAMSAFARI.COM</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+const WORDS=[{"word": "Jam", "start": 0.0, "end": 0.4}, {"word": "sebelas", "start": 0.4, "end": 0.8}, {"word": "malam,", "start": 0.8, "end": 1.36}, {"word": "dan", "start": 1.58, "end": 1.94}, {"word": "kamu", "start": 1.94, "end": 2.18}, {"word": "masih", "start": 2.18, "end": 2.44}, {"word": "menggulir", "start": 2.44, "end": 2.9}, {"word": "layar.", "start": 2.9, "end": 3.5}, {"word": "Kamu", "start": 3.84, "end": 3.96}, {"word": "membuka", "start": 3.96, "end": 4.36}, {"word": "ponsel", "start": 4.36, "end": 4.86}, {"word": "untuk", "start": 4.86, "end": 5.12}, {"word": "mencari", "start": 5.12, "end": 5.5}, {"word": "satu", "start": 5.5, "end": 5.84}, {"word": "informasi.", "start": 5.84, "end": 6.54}, {"word": "Satu", "start": 7.06, "end": 7.32}, {"word": "jam", "start": 7.32, "end": 7.48}, {"word": "kemudian,", "start": 7.48, "end": 8.16}, {"word": "kasur", "start": 8.44, "end": 8.7}, {"word": "yang", "start": 8.7, "end": 8.94}, {"word": "sama,", "start": 8.94, "end": 9.38}, {"word": "ponsel", "start": 9.68, "end": 9.98}, {"word": "yang", "start": 9.98, "end": 10.18}, {"word": "sama,", "start": 10.18, "end": 10.62}, {"word": "tidak", "start": 10.94, "end": 11.08}, {"word": "ada", "start": 11.08, "end": 11.28}, {"word": "yang", "start": 11.28, "end": 11.34}, {"word": "ketemu.", "start": 11.34, "end": 11.86}, {"word": "Hari", "start": 12.36, "end": 12.52}, {"word": "itu", "start": 12.52, "end": 12.82}, {"word": "tidak", "start": 12.82, "end": 13.16}, {"word": "menghasilkan", "start": 13.16, "end": 13.92}, {"word": "apa-apa.", "start": 13.92, "end": 14.22}, {"word": "Pelurumu", "start": 14.22, "end": 14.74}, {"word": "ditembakkan", "start": 15.12, "end": 15.28}, {"word": "ke", "start": 15.28, "end": 15.56}, {"word": "arah", "start": 15.56, "end": 15.74}, {"word": "angin.", "start": 15.74, "end": 16.34}, {"word": "Ke", "start": 16.34, "end": 16.66}, {"word": "mana", "start": 16.66, "end": 16.88}, {"word": "perginya", "start": 16.88, "end": 17.06}, {"word": "waktumu?", "start": 17.84, "end": 18.24}, {"word": "Waktu", "start": 18.24, "end": 18.68}, {"word": "adalah", "start": 18.68, "end": 19.0}, {"word": "jatah", "start": 19.0, "end": 19.54}, {"word": "yang", "start": 19.82, "end": 20.1}, {"word": "tetap.", "start": 20.1, "end": 20.56}, {"word": "Kalau", "start": 20.56, "end": 20.94}, {"word": "fokus", "start": 20.94, "end": 21.2}, {"word": "bocor,", "start": 21.2, "end": 21.68}, {"word": "waktu", "start": 22.14, "end": 22.34}, {"word": "ikut", "start": 22.34, "end": 22.66}, {"word": "bocor.", "start": 22.66, "end": 23.28}, {"word": "Kamu", "start": 23.58, "end": 23.78}, {"word": "bisa", "start": 23.78, "end": 24.32}, {"word": "bekerja", "start": 24.32, "end": 24.78}, {"word": "delapan", "start": 25.3, "end": 25.5}, {"word": "jam", "start": 25.5, "end": 25.7}, {"word": "dan", "start": 25.7, "end": 26.14}, {"word": "tidak", "start": 26.14, "end": 26.58}, {"word": "menghasilkan", "start": 26.58, "end": 26.98}, {"word": "apa-apa,", "start": 26.98, "end": 27.28}, {"word": "karena", "start": 27.28, "end": 27.6}, {"word": "distraksi", "start": 27.6, "end": 28.18}, {"word": "memotong", "start": 28.18, "end": 28.4}, {"word": "jam", "start": 28.4, "end": 28.94}, {"word": "itu", "start": 28.94, "end": 29.38}, {"word": "menjadi", "start": 29.38, "end": 29.6}, {"word": "potongan-potongan", "start": 29.6, "end": 30.0}, {"word": "kecil.", "start": 30.0, "end": 30.64}, {"word": "Ponsel", "start": 30.64, "end": 30.9}, {"word": "adalah", "start": 30.9, "end": 31.16}, {"word": "pintu", "start": 31.16, "end": 31.5}, {"word": "terbesar", "start": 31.5, "end": 32.1}, {"word": "bagi", "start": 32.1, "end": 32.5}, {"word": "distraksi.", "start": 32.5, "end": 33.06}, {"word": "Tidak", "start": 33.84, "end": 34.14}, {"word": "setiap", "start": 34.14, "end": 34.5}, {"word": "kebenaran", "start": 34.5, "end": 35.04}, {"word": "perlu", "start": 35.04, "end": 35.64}, {"word": "kamu", "start": 35.64, "end": 35.86}, {"word": "ketahui.", "start": 35.86, "end": 36.14}, {"word": "Informasi", "start": 36.14, "end": 36.7}, {"word": "yang", "start": 37.08, "end": 37.28}, {"word": "benar", "start": 37.28, "end": 37.66}, {"word": "pun", "start": 37.66, "end": 38.26}, {"word": "belum", "start": 38.26, "end": 38.7}, {"word": "tentu", "start": 38.7, "end": 38.96}, {"word": "berguna.", "start": 38.96, "end": 39.68}, {"word": "Mengapa", "start": 40.04, "end": 40.38}, {"word": "masalah", "start": 40.38, "end": 40.54}, {"word": "ini", "start": 40.54, "end": 40.94}, {"word": "masih", "start": 40.94, "end": 41.26}, {"word": "ada?", "start": 41.26, "end": 41.54}, {"word": "Karena", "start": 41.84, "end": 42.46}, {"word": "kebanyakan", "start": 43.34, "end": 43.6}, {"word": "orang", "start": 43.6, "end": 44.0}, {"word": "menambah", "start": 44.0, "end": 44.34}, {"word": "perkakas", "start": 44.34, "end": 44.72}, {"word": "baru.", "start": 44.72, "end": 45.2}, {"word": "Aplikasi", "start": 45.74, "end": 45.96}, {"word": "baru,", "start": 45.96, "end": 46.4}, {"word": "AI", "start": 46.4, "end": 46.78}, {"word": "baru,", "start": 46.78, "end": 47.38}, {"word": "sistem", "start": 47.38, "end": 47.92}, {"word": "baru.", "start": 47.92, "end": 48.28}, {"word": "Perkakas", "start": 48.8, "end": 49.18}, {"word": "baru", "start": 49.18, "end": 49.64}, {"word": "terasa", "start": 50.06, "end": 50.3}, {"word": "seperti", "start": 50.3, "end": 50.82}, {"word": "kemajuan,", "start": 51.02, "end": 51.26}, {"word": "tetapi", "start": 51.26, "end": 51.82}, {"word": "masalahnya", "start": 52.34, "end": 52.72}, {"word": "ada", "start": 52.72, "end": 53.0}, {"word": "pada", "start": 53.0, "end": 53.38}, {"word": "niat,", "start": 53.38, "end": 53.74}, {"word": "dan", "start": 53.74, "end": 54.68}, {"word": "pada", "start": 54.88, "end": 55.12}, {"word": "sistem", "start": 55.12, "end": 55.88}, {"word": "yang", "start": 55.88, "end": 56.26}, {"word": "menjaga", "start": 56.26, "end": 56.54}, {"word": "waktu", "start": 56.54, "end": 57.14}, {"word": "dan", "start": 57.14, "end": 57.6}, {"word": "fokusmu.", "start": 57.6, "end": 57.86}, {"word": "Kalau", "start": 57.86, "end": 58.3}, {"word": "kamu", "start": 58.3, "end": 58.54}, {"word": "tidak", "start": 58.54, "end": 59.02}, {"word": "tahu", "start": 59.02, "end": 59.4}, {"word": "tugas", "start": 59.4, "end": 59.74}, {"word": "utama", "start": 59.74, "end": 60.06}, {"word": "hari", "start": 60.06, "end": 60.7}, {"word": "ini,", "start": 61.0, "end": 61.12}, {"word": "setiap", "start": 61.12, "end": 61.32}, {"word": "notifikasi", "start": 61.32, "end": 61.6}, {"word": "terasa", "start": 61.6, "end": 61.98}, {"word": "seperti", "start": 61.98, "end": 62.28}, {"word": "panggilan.", "start": 62.28, "end": 62.6}, {"word": "Kalau", "start": 62.6, "end": 62.92}, {"word": "kamu", "start": 62.92, "end": 63.38}, {"word": "tahu,", "start": 63.66, "end": 64.06}, {"word": "notifikasi", "start": 64.06, "end": 64.76}, {"word": "itu", "start": 64.76, "end": 65.12}, {"word": "mudah", "start": 65.12, "end": 65.48}, {"word": "diabaikan.", "start": 65.48, "end": 66.38}, {"word": "Sekarang", "start": 66.74, "end": 66.88}, {"word": "bayangkan", "start": 66.88, "end": 67.12}, {"word": "satu", "start": 67.12, "end": 67.66}, {"word": "hari", "start": 68.0, "end": 68.5}, {"word": "yang", "start": 68.5, "end": 68.9}, {"word": "fokus.", "start": 68.9, "end": 69.32}, {"word": "Kamu", "start": 69.32, "end": 70.04}, {"word": "bangun", "start": 70.76, "end": 71.14}, {"word": "segar,", "start": 71.14, "end": 71.86}, {"word": "karena", "start": 71.86, "end": 72.16}, {"word": "semalam", "start": 72.16, "end": 72.4}, {"word": "tidur", "start": 72.4, "end": 72.62}, {"word": "sebelum", "start": 72.62, "end": 73.06}, {"word": "jam", "start": 73.64, "end": 73.78}, {"word": "sepuluh.", "start": 73.78, "end": 74.1}, {"word": "Kamu", "start": 74.1, "end": 74.8}, {"word": "sudah", "start": 75.06, "end": 75.28}, {"word": "tahu", "start": 75.28, "end": 75.7}, {"word": "tugas", "start": 75.7, "end": 76.08}, {"word": "utama", "start": 76.08, "end": 76.42}, {"word": "hari", "start": 76.42, "end": 76.62}, {"word": "ini,", "start": 76.62, "end": 77.3}, {"word": "karena", "start": 77.74, "end": 77.88}, {"word": "semalam", "start": 77.88, "end": 78.1}, {"word": "kamu", "start": 78.1, "end": 78.54}, {"word": "merencanakannya.", "start": 78.54, "end": 78.82}, {"word": "Kamu", "start": 78.82, "end": 79.14}, {"word": "tidak", "start": 79.14, "end": 79.48}, {"word": "membuka", "start": 79.48, "end": 79.98}, {"word": "ponsel", "start": 80.12, "end": 80.36}, {"word": "terlebih", "start": 80.36, "end": 80.84}, {"word": "dahulu.", "start": 80.84, "end": 81.12}, {"word": "Kamu", "start": 81.12, "end": 81.82}, {"word": "salat,", "start": 81.82, "end": 82.16}, {"word": "kamu", "start": 82.52, "end": 82.76}, {"word": "berzikir,", "start": 82.76, "end": 82.96}, {"word": "lalu", "start": 82.96, "end": 83.32}, {"word": "mengerjakan", "start": 83.32, "end": 83.74}, {"word": "satu", "start": 83.74, "end": 84.08}, {"word": "tugas", "start": 84.08, "end": 84.48}, {"word": "utama", "start": 84.48, "end": 85.26}, {"word": "sampai", "start": 85.26, "end": 85.86}, {"word": "selesai.", "start": 86.02, "end": 86.12}, {"word": "Sore", "start": 87.28, "end": 87.4}, {"word": "hari", "start": 87.4, "end": 88.0}, {"word": "kamu", "start": 88.0, "end": 88.38}, {"word": "meninjau.", "start": 88.38, "end": 88.68}, {"word": "Malam", "start": 88.68, "end": 89.14}, {"word": "hari", "start": 89.14, "end": 89.52}, {"word": "kamu", "start": 89.52, "end": 90.14}, {"word": "tidur", "start": 90.62, "end": 90.82}, {"word": "dengan", "start": 90.82, "end": 91.18}, {"word": "tenang.", "start": 91.32, "end": 91.44}, {"word": "Hari", "start": 91.44, "end": 92.18}, {"word": "itu", "start": 92.54, "end": 92.74}, {"word": "tidak", "start": 92.74, "end": 93.12}, {"word": "spektakuler.", "start": 93.28, "end": 93.42}, {"word": "Itu", "start": 93.42, "end": 93.76}, {"word": "satu", "start": 93.76, "end": 94.04}, {"word": "hari", "start": 94.04, "end": 94.46}, {"word": "penuh,", "start": 95.04, "end": 95.24}, {"word": "dengan", "start": 95.24, "end": 95.46}, {"word": "satu", "start": 95.46, "end": 95.8}, {"word": "tugas", "start": 95.8, "end": 96.78}, {"word": "utama", "start": 97.14, "end": 97.32}, {"word": "yang", "start": 97.32, "end": 97.7}, {"word": "selesai.", "start": 97.7, "end": 97.94}, {"word": "Manusia", "start": 97.94, "end": 98.32}, {"word": "itu", "start": 98.32, "end": 98.74}, {"word": "seperti", "start": 98.74, "end": 99.16}, {"word": "senjata.", "start": 99.16, "end": 99.5}, {"word": "Senjata", "start": 99.5, "end": 99.86}, {"word": "yang", "start": 99.86, "end": 100.18}, {"word": "paling", "start": 100.18, "end": 100.82}, {"word": "bisa", "start": 101.42, "end": 101.74}, {"word": "diandalkan", "start": 101.74, "end": 102.2}, {"word": "adalah", "start": 102.2, "end": 102.58}, {"word": "yang", "start": 102.58, "end": 103.3}, {"word": "paling", "start": 103.58, "end": 104.0}, {"word": "sederhana", "start": 104.0, "end": 104.28}, {"word": "dan", "start": 104.28, "end": 104.54}, {"word": "paling", "start": 104.54, "end": 104.8}, {"word": "terawat.", "start": 104.8, "end": 105.6}, {"word": "Ada", "start": 105.74, "end": 105.96}, {"word": "tujuh", "start": 105.96, "end": 106.3}, {"word": "komponen", "start": 106.3, "end": 106.6}, {"word": "internal", "start": 106.6, "end": 107.12}, {"word": "yang", "start": 107.12, "end": 107.48}, {"word": "harus", "start": 107.48, "end": 107.74}, {"word": "dikendalikan,", "start": 107.74, "end": 108.2}, {"word": "dan", "start": 108.84, "end": 109.04}, {"word": "satu", "start": 109.04, "end": 109.42}, {"word": "faktor", "start": 109.42, "end": 109.82}, {"word": "eksternal", "start": 109.82, "end": 110.38}, {"word": "yang", "start": 110.38, "end": 110.7}, {"word": "harus", "start": 110.7, "end": 110.96}, {"word": "dipilih.", "start": 110.96, "end": 111.72}, {"word": "Pertama,", "start": 111.72, "end": 112.4}, {"word": "receiver.", "start": 112.4, "end": 112.76}, {"word": "Pada", "start": 112.76, "end": 113.14}, {"word": "manusia,", "start": 113.14, "end": 113.62}, {"word": "itu", "start": 113.62, "end": 113.9}, {"word": "pikiranmu,", "start": 113.9, "end": 114.16}, {"word": "tempat", "start": 114.16, "end": 114.98}, {"word": "kesadaran", "start": 115.38, "end": 115.88}, {"word": "tinggal.", "start": 115.88, "end": 116.5}, {"word": "Apa", "start": 117.16, "end": 117.76}, {"word": "yang", "start": 117.76, "end": 118.32}, {"word": "dikonsumsi", "start": 118.32, "end": 119.2}, {"word": "pikiranmu", "start": 119.2, "end": 119.6}, {"word": "menentukan", "start": 119.6, "end": 120.18}, {"word": "suasana", "start": 120.18, "end": 120.72}, {"word": "hati,", "start": 121.34, "end": 121.5}, {"word": "arah,", "start": 121.5, "end": 121.66}, {"word": "dan", "start": 121.66, "end": 121.8}, {"word": "hidupmu.", "start": 121.8, "end": 122.28}, {"word": "Jaga", "start": 122.28, "end": 122.96}, {"word": "asupannya", "start": 122.96, "end": 123.5}, {"word": "terlebih", "start": 123.5, "end": 123.96}, {"word": "dahulu.", "start": 123.96, "end": 124.7}, {"word": "Kedua,", "start": 124.86, "end": 125.24}, {"word": "recoil", "start": 125.24, "end": 125.46}, {"word": "spring.", "start": 125.46, "end": 126.28}, {"word": "Pada", "start": 126.58, "end": 126.84}, {"word": "manusia,", "start": 126.84, "end": 127.38}, {"word": "itu", "start": 127.38, "end": 127.76}, {"word": "tidur.", "start": 127.76, "end": 128.18}, {"word": "Tidur", "start": 128.9, "end": 129.44}, {"word": "mengembalikanmu", "start": 129.74, "end": 130.16}, {"word": "ke", "start": 130.16, "end": 130.78}, {"word": "posisi,", "start": 131.16, "end": 131.7}, {"word": "siap", "start": 131.7, "end": 132.1}, {"word": "bekerja", "start": 132.1, "end": 132.72}, {"word": "lagi", "start": 133.1, "end": 133.4}, {"word": "besok", "start": 133.4, "end": 134.02}, {"word": "pagi.", "start": 134.02, "end": 134.24}, {"word": "Tidur", "start": 134.9, "end": 135.42}, {"word": "rusak,", "start": 135.42, "end": 135.9}, {"word": "hari", "start": 135.9, "end": 136.14}, {"word": "rusak.", "start": 136.14, "end": 136.4}, {"word": "Ketiga,", "start": 136.4, "end": 136.94}, {"word": "magazine.", "start": 137.36, "end": 137.6}, {"word": "Pada", "start": 137.6, "end": 138.12}, {"word": "manusia,", "start": 138.52, "end": 138.58}, {"word": "itu", "start": 138.58, "end": 139.08}, {"word": "waktu.", "start": 139.08, "end": 140.14}, {"word": "Tiga", "start": 140.14, "end": 140.92}, {"word": "puluh", "start": 141.5, "end": 142.16}, {"word": "hari", "start": 142.16, "end": 142.6}, {"word": "dalam", "start": 142.6, "end": 143.12}, {"word": "sebulan.", "start": 143.74, "end": 143.86}, {"word": "Delapan", "start": 143.86, "end": 144.12}, {"word": "ratus", "start": 144.12, "end": 144.36}, {"word": "enam", "start": 144.36, "end": 144.6}, {"word": "puluh", "start": 144.6, "end": 145.42}, {"word": "empat", "start": 145.74, "end": 145.96}, {"word": "bulan", "start": 145.96, "end": 146.26}, {"word": "dalam", "start": 146.26, "end": 146.48}, {"word": "tujuh", "start": 146.48, "end": 146.68}, {"word": "puluh", "start": 146.68, "end": 146.92}, {"word": "dua", "start": 146.92, "end": 147.26}, {"word": "tahun.", "start": 147.26, "end": 147.6}, {"word": "Terbatas.", "start": 147.6, "end": 147.98}, {"word": "Setiap", "start": 147.98, "end": 148.24}, {"word": "hari", "start": 148.24, "end": 148.42}, {"word": "harus", "start": 148.42, "end": 148.88}, {"word": "punya", "start": 149.36, "end": 150.1}, {"word": "sasaran,", "start": 150.48, "end": 150.8}, {"word": "atau", "start": 150.8, "end": 151.16}, {"word": "tembakannya", "start": 151.16, "end": 151.52}, {"word": "terbuang.", "start": 151.52, "end": 151.78}, {"word": "Keempat,", "start": 151.78, "end": 152.42}, {"word": "mesiu.", "start": 152.76, "end": 153.06}, {"word": "Pada", "start": 153.06, "end": 153.6}, {"word": "manusia,", "start": 153.6, "end": 154.22}, {"word": "itu", "start": 154.88, "end": 155.46}, {"word": "energi,", "start": 155.68, "end": 156.04}, {"word": "dari", "start": 156.56, "end": 157.22}, {"word": "makanan", "start": 157.22, "end": 157.76}, {"word": "yang", "start": 157.76, "end": 158.38}, {"word": "kamu", "start": 158.38, "end": 158.68}, {"word": "makan.", "start": 158.68, "end": 159.12}, {"word": "Bahan", "start": 159.12, "end": 159.36}, {"word": "bakar", "start": 159.36, "end": 159.58}, {"word": "jelek,", "start": 159.58, "end": 160.0}, {"word": "tembakan", "start": 160.54, "end": 160.74}, {"word": "lemah.", "start": 160.74, "end": 161.02}, {"word": "Energimu", "start": 161.02, "end": 161.54}, {"word": "habis", "start": 161.88, "end": 162.08}, {"word": "sebelum", "start": 162.08, "end": 162.48}, {"word": "tugas", "start": 162.94, "end": 163.22}, {"word": "selesai.", "start": 163.22, "end": 163.82}, {"word": "Kelima,", "start": 163.82, "end": 164.14}, {"word": "barrel.", "start": 164.14, "end": 164.28}, {"word": "Pada", "start": 164.28, "end": 164.98}, {"word": "manusia,", "start": 165.54, "end": 165.92}, {"word": "itu", "start": 166.72, "end": 166.72}, {"word": "tubuhmu,", "start": 166.72, "end": 167.82}, {"word": "jalur", "start": 167.82, "end": 168.16}, {"word": "yang", "start": 168.16, "end": 168.96}, {"word": "menyalurkan", "start": 169.32, "end": 169.6}, {"word": "energi", "start": 169.6, "end": 169.8}, {"word": "menjadi", "start": 169.8, "end": 170.32}, {"word": "tindakan.", "start": 170.32, "end": 170.8}, {"word": "Rawat", "start": 170.8, "end": 171.1}, {"word": "tubuhmu,", "start": 171.1, "end": 171.8}, {"word": "atau", "start": 172.4, "end": 172.68}, {"word": "ia", "start": 172.68, "end": 173.48}, {"word": "kehilangan", "start": 173.48, "end": 173.74}, {"word": "fungsinya.", "start": 173.74, "end": 174.0}, {"word": "Keenam,", "start": 174.0, "end": 174.42}, {"word": "peluru.", "start": 174.42, "end": 175.3}, {"word": "Pada", "start": 175.7, "end": 175.84}, {"word": "manusia,", "start": 175.84, "end": 176.1}, {"word": "itu", "start": 176.42, "end": 176.76}, {"word": "fokus,", "start": 177.46, "end": 178.04}, {"word": "energi", "start": 178.04, "end": 178.5}, {"word": "yang", "start": 178.5, "end": 179.06}, {"word": "diarahkan", "start": 179.5, "end": 179.88}, {"word": "ke", "start": 179.88, "end": 180.04}, {"word": "satu", "start": 180.04, "end": 180.48}, {"word": "titik.", "start": 180.48, "end": 181.64}, {"word": "Satu", "start": 182.04, "end": 182.32}, {"word": "hari,", "start": 182.32, "end": 182.72}, {"word": "satu", "start": 182.82, "end": 183.08}, {"word": "tugas", "start": 183.08, "end": 183.32}, {"word": "utama,", "start": 183.32, "end": 184.0}, {"word": "selesai", "start": 184.32, "end": 184.74}, {"word": "satu", "start": 184.74, "end": 185.08}, {"word": "per", "start": 186.32, "end": 186.7}, {"word": "satu.", "start": 187.26, "end": 187.48}, {"word": "Ketujuh,", "start": 187.48, "end": 187.86}, {"word": "iron", "start": 188.5, "end": 189.1}, {"word": "sight.", "start": 189.1, "end": 189.5}, {"word": "Pada", "start": 189.5, "end": 190.04}, {"word": "manusia,", "start": 190.04, "end": 190.44}, {"word": "itu", "start": 190.88, "end": 191.36}, {"word": "tujuan", "start": 191.36, "end": 191.74}, {"word": "hidup.", "start": 191.74, "end": 192.26}, {"word": "Tanpa", "start": 192.26, "end": 192.64}, {"word": "tujuan,", "start": 192.64, "end": 192.88}, {"word": "semua", "start": 192.88, "end": 193.48}, {"word": "sumber", "start": 193.48, "end": 193.8}, {"word": "daya", "start": 193.8, "end": 194.02}, {"word": "habis,", "start": 194.02, "end": 194.64}, {"word": "dan", "start": 194.64, "end": 194.94}, {"word": "kamu", "start": 194.94, "end": 195.28}, {"word": "berputar-putar", "start": 195.28, "end": 195.72}, {"word": "tanpa", "start": 195.72, "end": 196.54}, {"word": "arah.", "start": 196.54, "end": 196.9}, {"word": "Dan", "start": 196.9, "end": 198.1}, {"word": "faktor", "start": 198.2, "end": 198.6}, {"word": "eksternalnya:", "start": 198.6, "end": 199.24}, {"word": "medan", "start": 199.84, "end": 200.28}, {"word": "pertempuran.", "start": 200.28, "end": 200.64}, {"word": "Senjata", "start": 200.64, "end": 200.92}, {"word": "tanpa", "start": 200.92, "end": 201.52}, {"word": "medan", "start": 201.52, "end": 201.96}, {"word": "pertempuran", "start": 201.96, "end": 202.5}, {"word": "hanya", "start": 202.5, "end": 203.06}, {"word": "pajangan", "start": 203.62, "end": 204.02}, {"word": "museum.", "start": 204.02, "end": 204.28}, {"word": "Manusia", "start": 204.28, "end": 204.94}, {"word": "tanpa", "start": 204.94, "end": 205.34}, {"word": "pertempuran", "start": 205.34, "end": 205.92}, {"word": "adalah", "start": 205.92, "end": 206.52}, {"word": "mayat", "start": 207.1, "end": 207.32}, {"word": "berjalan.", "start": 207.32, "end": 207.64}, {"word": "Kamu", "start": 207.64, "end": 207.9}, {"word": "harus", "start": 207.9, "end": 208.3}, {"word": "punya", "start": 208.3, "end": 208.58}, {"word": "sesuatu", "start": 208.58, "end": 208.88}, {"word": "yang", "start": 208.88, "end": 209.86}, {"word": "kamu", "start": 210.18, "end": 210.4}, {"word": "perjuangkan.", "start": 210.8, "end": 211.36}, {"word": "Jadi", "start": 211.58, "end": 211.82}, {"word": "praktikkan.", "start": 211.82, "end": 212.56}, {"word": "Saring", "start": 212.86, "end": 213.02}, {"word": "informasi:", "start": 213.02, "end": 213.28}, {"word": "jangan", "start": 213.28, "end": 213.84}, {"word": "hanya", "start": 213.84, "end": 214.24}, {"word": "bertanya", "start": 214.24, "end": 214.54}, {"word": "apakah", "start": 214.54, "end": 215.04}, {"word": "ini", "start": 215.42, "end": 215.58}, {"word": "benar,", "start": 215.58, "end": 215.8}, {"word": "tanyakan", "start": 215.8, "end": 216.14}, {"word": "apakah", "start": 216.14, "end": 216.4}, {"word": "ini", "start": 216.4, "end": 216.94}, {"word": "berguna", "start": 216.94, "end": 217.28}, {"word": "hari", "start": 217.28, "end": 217.74}, {"word": "ini.", "start": 218.1, "end": 218.4}, {"word": "Tidur", "start": 218.4, "end": 218.74}, {"word": "sebelum", "start": 218.74, "end": 218.96}, {"word": "jam", "start": 218.96, "end": 219.42}, {"word": "sepuluh", "start": 219.42, "end": 219.82}, {"word": "malam.", "start": 220.2, "end": 220.54}, {"word": "Rencanakan", "start": 220.54, "end": 220.82}, {"word": "besok", "start": 220.82, "end": 221.26}, {"word": "malam", "start": 221.26, "end": 221.62}, {"word": "ini.", "start": 221.62, "end": 222.02}, {"word": "Makan", "start": 222.48, "end": 222.78}, {"word": "untuk", "start": 222.78, "end": 223.02}, {"word": "energi,", "start": 223.02, "end": 223.7}, {"word": "bukan", "start": 223.7, "end": 224.04}, {"word": "untuk", "start": 224.04, "end": 224.26}, {"word": "rasa", "start": 224.26, "end": 224.7}, {"word": "kantuk.", "start": 224.7, "end": 225.08}, {"word": "Gerakkan", "start": 225.08, "end": 226.08}, {"word": "tubuhmu", "start": 226.08, "end": 226.42}, {"word": "setiap", "start": 226.42, "end": 226.84}, {"word": "hari.", "start": 226.84, "end": 227.16}, {"word": "Satu", "start": 227.16, "end": 227.64}, {"word": "hari,", "start": 227.9, "end": 228.24}, {"word": "satu", "start": 228.24, "end": 228.62}, {"word": "tugas", "start": 229.12, "end": 229.12}, {"word": "utama.", "start": 229.12, "end": 229.42}, {"word": "Rawat", "start": 229.42, "end": 229.88}, {"word": "dirimu.", "start": 230.48, "end": 230.8}, {"word": "Lalu", "start": 230.8, "end": 231.58}, {"word": "pilih", "start": 231.58, "end": 231.9}, {"word": "medan", "start": 231.9, "end": 232.44}, {"word": "pertempuranmu.", "start": 232.44, "end": 232.8}];
+const BEATS=[
+[0,16.3,'JAM 11 MALAM','23:00 — MASIH MENGGULIR LAYAR',0x16211C,'#FBF9F5'],
+[16.3,40,'KE MANA WAKTUMU?','PASIR WAKTU BOCOR',0xEAD09A,'#1C1A18'],
+[40,66.7,'PERKAKAS BARU BUKAN JAWABAN','APLIKASI MENUMPUK',0xD9C8A4,'#1C1A18'],
+[66.7,97.9,'SATU HARI FOKUS','SATU TUGAS UTAMA',0xF7E3AC,'#1C1A18'],
+[97.9,111.7,'MANUSIA SEPERTI SENJATA','TUJUH KOMPONEN',0xFFF3C4,'#1C1A18'],
+[111.7,124.9,'RECEIVER — PIKIRAN','SARING INFORMASI',0xE8E0D0,'#1C1A18'],
+[124.9,136.4,'RECOIL SPRING — TIDUR','PEGAS PULIH',0x22302A,'#FBF9F5'],
+[136.4,151.8,'MAGAZINE — WAKTU','864 BULAN',0xF4E8CF,'#1C1A18'],
+[151.8,163.8,'MESIU — ENERGI','BAHAN BAKAR TUBUH',0xF2D492,'#1C1A18'],
+[163.8,174,'BARREL — TUBUH','GERAK SETIAP HARI',0xDFE8D8,'#1C1A18'],
+[174,187.5,'PELURU — FOKUS','SATU TITIK',0xFBF9F5,'#1C1A18'],
+[187.5,196.9,'IRON SIGHT — TUJUAN','BIDIK DENGAN JELAS',0xEAD09A,'#1C1A18'],
+[196.9,211.6,'MEDAN PERTEMPURAN','PILIH DENGAN BIJAK',0xF2D492,'#1C1A18'],
+[211.6,229.4,'PRAKTIKKAN','SARING · TIDUR · RENCANA · GERAK',0xE8E0D0,'#1C1A18'],
+[229.4,233.72,'RAWAT DIRIMU. PILIH MEDANMU.','FAJAR BARU',0xFFF3C4,'#1C1A18']];
+const stage=document.getElementById('stage');
+if(new URLSearchParams(location.search).get('still'))stage.style.transform='scale(0.5)';
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(1080,1920);stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x16211C,14,34);
+const camera=new THREE.PerspectiveCamera(50,1080/1920,0.1,100);
+scene.add(new THREE.AmbientLight(0xffffff,0.85));
+const key=new THREE.PointLight(0xE8C87A,160,50);key.position.set(5,7,8);scene.add(key);
+const rim=new THREE.PointLight(0x7C9282,90,50);rim.position.set(-7,3,-4);scene.add(rim);
+const C={paper:0xFBF9F5,linen:0xF4E8CF,ink:0x1C1A18,sage:0x3F5244,sageL:0x7C9282,gold:0xE8C87A,goldL:0xFFF3C4,skin:0xE0AA76,wood:0x8A6B48,red:0xB5503C,dark:0x22302A};
+const M=(c,r=0.75,m=0.05)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const B=(w,h,d,c,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));o.position.set(x,y,z);return o;};
+const S=(r,c,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),M(c));o.position.set(x,y,z);return o;};
+const CY=(rt,rb,h,c,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32),M(c));o.position.set(x,y,z);return o;};
+const CO=(r,h,c,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.ConeGeometry(r,h,32),M(c));o.position.set(x,y,z);return o;};
+const TO=(r,t,c,x=0,y=0,z=0)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,14,72),M(c,0.4,0.4));o.position.set(x,y,z);return o;};
+function hero(scale=1){const g=new THREE.Group();
+ const head=S(0.42,C.skin,0,1.55,0);const hair=S(0.44,C.ink,0,1.68,-0.06);hair.scale.set(1,0.72,1);
+ const body=CY(0.34,0.42,1.05,C.sage,0,0.75,0);
+ const armL=CY(0.11,0.11,0.95,C.sage,-0.55,0.85,0),armR=CY(0.11,0.11,0.95,C.sage,0.55,0.85,0);
+ armL.geometry.translate(0,-0.4,0);armR.geometry.translate(0,-0.4,0);armL.position.y=1.25;armR.position.y=1.25;
+ const legL=CY(0.14,0.14,1.0,0x6B7250,-0.2,-0.35,0),legR=CY(0.14,0.14,1.0,0x6B7250,0.2,-0.35,0);
+ legL.geometry.translate(0,-0.45,0);legR.geometry.translate(0,-0.45,0);legL.position.y=0.25;legR.position.y=0.25;
+ const shoeL=B(0.3,0.16,0.55,C.paper,-0.2,-1.28,0.1),shoeR=B(0.3,0.16,0.55,C.paper,0.2,-1.28,0.1);
+ g.add(head,hair,body,armL,armR,legL,legR,shoeL,shoeR);g.scale.setScalar(scale);
+ g.userData={armL,armR,legL,legR,head,shoeL,shoeR};return g;}
+function particles(n,c,size,spread=14,height=16){const pos=new Float32Array(n*3),seed=[];
+ for(let i=0;i<n;i++){seed.push(Math.random()*100);pos[i*3]=(Math.random()-0.5)*spread;pos[i*3+1]=(Math.random()-0.5)*height;pos[i*3+2]=(Math.random()-0.5)*6-1;}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const p=new THREE.Points(geo,new THREE.PointsMaterial({color:c,size,transparent:true,opacity:0.9}));
+ p.userData={seed,spread,height};return p;}
+function drift(p,t,speed=0.7){const a=p.geometry.attributes.position.array,{seed,spread,height}=p.userData;
+ for(let i=0;i<seed.length;i++){a[i*3]=((seed[i]*3.7+t*speed)%spread)-spread/2;a[i*3+1]=Math.sin(seed[i]+t*1.3)*height/2.6;}
+ p.geometry.attributes.position.needsUpdate=true;}
+function flag(x,y,z,s=1){const g=new THREE.Group();g.add(CY(0.06,0.06,3.4,C.wood,0,0,0));
+ const cloth=B(1.7,0.95,0.06,C.sage,0.9,1.25,0);g.add(cloth);g.position.set(x,y,z);g.scale.setScalar(s);g.userData.cloth=cloth;return g;}
+function bed(){const g=new THREE.Group();
+ g.add(B(5.6,0.55,2.6,C.wood,0,-1.15,0),B(5.4,0.5,2.4,C.paper,0,-0.65,0),B(0.35,2.0,2.6,C.wood,-2.8,-0.2,0));
+ g.add(B(1.5,0.35,1.7,C.linen,-1.9,-0.25,0));const blanket=B(3.4,0.34,2.45,C.sage,0.85,-0.32,0);g.add(blanket);
+ const head=S(0.52,C.skin,-1.85,0.28,0.15);const hair=S(0.54,C.ink,-1.95,0.42,0.1);hair.scale.set(1,0.7,1);g.add(head,hair);
+ g.userData={blanket,head};return g;}
+function phone(s=1){const g=new THREE.Group();g.add(B(0.95,1.8,0.12,C.ink));
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.8,1.62),new THREE.MeshBasicMaterial({color:0xFFF3C4}));scr.position.z=0.07;g.add(scr);
+ for(let i=0;i<4;i++)g.add(B(0.6,0.16,0.02,i?C.sageL:C.gold,0,0.55-i*0.36,0.09));
+ g.scale.setScalar(s);g.userData.scr=scr;return g;}
+const groups=[],anims=[];
+function beat(build,anim){const g=new THREE.Group();build(g);g.visible=false;scene.add(g);groups.push(g);anims.push(anim);}
+// 1 kamar malam: kasur, ponsel menyala, notifikasi, jam dinding, jendela bulan
+beat(g=>{const bd=bed();bd.position.set(0,-1.6,0);g.add(bd);g.userData.bd=bd;
+ const ph=phone(1.15);ph.position.set(-0.7,0.15,1.15);ph.rotation.set(-0.5,-0.3,0.15);g.add(ph);g.userData.ph=ph;
+ const win=B(2.4,3.0,0.15,C.dark,2.7,2.6,-2.4);g.add(win);const moon=S(0.5,C.goldL,3.2,3.4,-2.2);g.add(moon);
+ const clock=CY(0.95,0.95,0.16,C.paper,-2.9,3.2,-2.2);clock.rotation.x=Math.PI/2;g.add(clock);
+ const h1=B(0.1,0.62,0.05,C.ink,-2.9,3.45,-2.05),h2=B(0.08,0.8,0.05,C.red,-2.62,3.2,-2.05);h2.rotation.z=-Math.PI/2;g.add(h1,h2);
+ const notif=[];for(let i=0;i<9;i++){const n=B(0.85,0.42,0.08,i%3?C.paper:C.gold);g.add(n);notif.push(n);}g.userData.notif=notif;
+ const p=particles(260,C.gold,0.06);g.add(p);g.userData.p=p;},
+ (g,t)=>{g.userData.bd.userData.blanket.position.y=-0.32+Math.sin(t*1.6)*0.05;
+  g.userData.ph.position.y=0.15+Math.sin(t*2.2)*0.09;g.userData.ph.rotation.z=0.15+Math.sin(t*1.4)*0.08;
+  g.userData.notif.forEach((n,i)=>{const u=((t*0.24+i/9)%1);n.position.set(-0.7+Math.sin(i*2.4+u*5)*2.6,-0.2+u*4.6,1.0-u*1.6);n.rotation.set(u*4,u*6,u*3);n.scale.setScalar(0.5+u);});
+  drift(g.userData.p,t,0.45);});
+// 2 jam pasir raksasa bocor + ponsel menyedot
+beat(g=>{const glass=new THREE.MeshStandardMaterial({color:0xFFF3C4,transparent:true,opacity:0.28,roughness:0.1});
+ const top=new THREE.Mesh(new THREE.ConeGeometry(1.9,2.6,40,1,true),glass);top.rotation.x=Math.PI;top.position.y=1.55;
+ const bot=new THREE.Mesh(new THREE.ConeGeometry(1.9,2.6,40,1,true),glass);bot.position.y=-1.55;g.add(top,bot);
+ g.add(CY(2.15,2.15,0.28,C.wood,0,3.0,0),CY(2.15,2.15,0.28,C.wood,0,-3.0,0));
+ for(const x of[-2,2])g.add(CY(0.14,0.14,6.2,C.sage,x,0,0));
+ const sandTop=CO(1.45,1.5,C.gold,0,2.05,0);sandTop.rotation.x=Math.PI;g.add(sandTop);
+ const sandBot=CO(1.35,1.7,C.gold,0,-2.15,0);g.add(sandBot);
+ const stream=CY(0.07,0.07,2.6,C.gold,0,-0.9,0);g.add(stream);
+ const ph=phone(1.0);ph.position.set(3.1,-1.7,0.6);ph.rotation.z=-0.5;g.add(ph);
+ const p=particles(420,C.gold,0.075,9,11);g.add(p);g.userData={sandTop,sandBot,stream,ph,p};},
+ (g,t,lt,p)=>{g.rotation.y=Math.sin(t*0.35)*0.35;
+  g.userData.sandTop.scale.setScalar(1-p*0.55);g.userData.sandBot.scale.set(0.6+p*0.6,0.5+p*0.8,0.6+p*0.6);
+  g.userData.stream.scale.x=g.userData.stream.scale.z=1+Math.sin(t*9)*0.35;
+  g.userData.ph.position.y=-1.7+Math.sin(t*2.6)*0.16;g.userData.ph.rotation.z=-0.5+Math.sin(t*3.1)*0.12;
+  drift(g.userData.p,t,1.5);});
+// 3 tumpukan aplikasi/perkakas runtuh menimbun tokoh
+beat(g=>{const h=hero(1.25);h.position.set(0,-2.5,0.4);g.add(h);g.userData.h=h;
+ const tiles=[];const cols=[C.sage,C.gold,C.red,C.sageL,C.ink,0xC9B18A];
+ for(let i=0;i<26;i++){const tile=B(1.15,1.15,0.22,cols[i%6]);const a=i*2.4;
+  tile.position.set(Math.sin(a)*(1.2+i*0.09),-2.2+ (i%7)*0.62,Math.cos(a)*1.1);tile.rotation.set(i,i*1.3,i*0.7);
+  g.add(tile);tiles.push(tile);}
+ const gear=TO(0.95,0.28,C.ink,2.25,2.05,-0.6);g.add(gear);
+ for(let i=0;i<8;i++){const tooth=B(0.42,0.62,0.4,C.ink,2.25+Math.cos(i*Math.PI/4)*1.12,2.05+Math.sin(i*Math.PI/4)*1.12,-0.6);tooth.rotation.z=i*Math.PI/4;g.add(tooth);tiles.push(tooth);}
+ const p=particles(200,C.red,0.07);g.add(p);g.userData.tiles=tiles;g.userData.p=p;g.userData.gear=gear;},
+ (g,t)=>{g.userData.tiles.forEach((tile,i)=>{tile.position.y+=0;tile.rotation.x+=0;tile.rotation.z=Math.sin(t*1.8+i)*0.24+i;tile.position.x+=Math.sin(t*2+i*1.7)*0.0016;});
+  g.userData.gear.rotation.z=t*0.9;g.userData.h.position.y=-2.5+Math.abs(Math.sin(t*2.4))*0.14;
+  g.userData.h.userData.armL.rotation.z=2.6+Math.sin(t*3)*0.25;g.userData.h.userData.armR.rotation.z=-2.6-Math.cos(t*3)*0.25;
+  drift(g.userData.p,t,0.8);});
+// 4 kalender satu hari menyala + matahari naik + satu tugas
+beat(g=>{const cal=B(4.6,5.2,0.22,C.paper,-0.4,0.5,-1.2);g.add(cal);g.add(B(4.6,0.95,0.26,C.sage,-0.4,2.95,-1.15));
+ const days=[];for(let r=0;r<4;r++)for(let c=0;c<5;c++){const d=B(0.68,0.68,0.1,(r===1&&c===2)?C.gold:C.linen,-2.05+c*0.84,1.75-r*0.92,-1.02);g.add(d);days.push(d);}
+ const ring=TO(0.62,0.09,C.red,-0.37,0.83,-0.9);g.add(ring);
+ const sun=S(0.8,C.gold,2.55,-2.6,-1.6);g.add(sun);
+ const desk=B(3.6,0.24,1.5,C.wood,0.5,-3.1,0.6);g.add(desk);
+ const task=B(1.5,1.9,0.1,C.paper,0.5,-1.95,0.6);g.add(task);
+ const check1=B(0.18,0.85,0.06,C.sage,0.18,-2.05,0.7);check1.rotation.z=0.7;
+ const check2=B(0.18,1.35,0.06,C.sage,0.72,-1.85,0.7);check2.rotation.z=-0.6;g.add(check1,check2);
+ const h=hero(1.05);h.position.set(2.5,-2.15,0.9);g.add(h);
+ const p=particles(240,C.gold,0.06);g.add(p);g.userData={days,ring,sun,h,p,check1,check2};},
+ (g,t,lt,p)=>{const a=-0.4+p*2.2;g.userData.sun.position.set(Math.sin(a)*4.4,-2.4+Math.sin(p*Math.PI)*5.2,-1.6);
+  g.userData.ring.scale.setScalar(1+Math.sin(t*3.4)*0.13);
+  g.userData.days.forEach((d,i)=>{d.position.z=-1.02+Math.max(0,Math.sin(t*2.2-i*0.55))*0.12;});
+  g.userData.h.userData.armR.rotation.z=-2.2+Math.sin(t*2.8)*0.3;
+  g.userData.check1.scale.y=g.userData.check2.scale.y=0.75+Math.abs(Math.sin(t*1.8))*0.45;
+  drift(g.userData.p,t,0.5);});
+// 5 tokoh + tujuh komponen mengorbit + halo
+beat(g=>{const h=hero(1.9);h.position.y=-0.7;g.add(h);g.userData.h=h;
+ const halo=TO(2.9,0.09,C.gold,0,0.9,-1.4);g.add(halo);g.userData.halo=halo;
+ const comps=[];const makers=[()=>S(0.42,C.red),()=>TO(0.4,0.13,C.sage),()=>B(0.55,0.85,0.4,C.ink),
+  ()=>CO(0.42,0.95,C.gold),()=>CY(0.24,0.24,1.05,C.sageL),()=>CO(0.3,0.9,C.goldL),()=>TO(0.42,0.09,C.ink)];
+ makers.forEach((mk,i)=>{const o=mk();g.add(o);comps.push(o);});g.userData.comps=comps;
+ const p=particles(320,C.gold,0.065);g.add(p);g.userData.p=p;},
+ (g,t)=>{g.userData.h.position.y=-0.7+Math.sin(t*1.9)*0.16;
+  g.userData.h.userData.armL.rotation.z=0.55+Math.sin(t*1.9)*0.16;g.userData.h.userData.armR.rotation.z=-0.55-Math.sin(t*1.9)*0.16;
+  g.userData.halo.rotation.z=t*0.25;g.userData.halo.scale.setScalar(1+Math.sin(t*2.2)*0.05);
+  g.userData.comps.forEach((o,i)=>{const a=t*0.85+i*Math.PI*2/7;o.position.set(Math.cos(a)*2.72,0.75+Math.sin(t*1.7+i*1.4)*0.85,Math.sin(a)*1.5);o.rotation.set(t*1.2+i,t*1.5,t);});
+  drift(g.userData.p,t,0.55);});
+// 6 kepala besar + saringan informasi
+beat(g=>{const head=S(1.8,C.skin,0,-1.25,-0.6);g.add(head);
+ const hair=S(1.85,C.ink,0,-0.8,-0.95);hair.scale.set(1,0.78,1);g.add(hair);
+ g.add(S(0.17,C.ink,-0.62,-1.1,1.08),S(0.17,C.ink,0.62,-1.1,1.08));
+ const funnel=CO(1.6,1.95,C.sage,0,2.0,0.4);funnel.rotation.x=Math.PI;funnel.material.transparent=true;funnel.material.opacity=0.9;g.add(funnel);
+ const ring=TO(1.63,0.1,C.gold,0,2.98,0.4);ring.rotation.x=Math.PI/2;g.add(ring);
+ const infos=[];for(let i=0;i<22;i++){const good=i%3!==0;const o=B(0.5,0.34,0.08,good?C.gold:C.red);g.add(o);infos.push({o,good,off:i/22});}
+ const p=particles(180,C.sageL,0.06);g.add(p);g.userData={head,funnel,ring,infos,p};},
+ (g,t)=>{g.userData.head.rotation.y=Math.sin(t*0.8)*0.22;g.userData.funnel.rotation.y=t*1.1;g.userData.ring.rotation.z=t*0.8;
+  g.userData.infos.forEach(({o,good,off},i)=>{const u=(t*0.2+off)%1;
+   if(good){o.position.set(Math.sin(i*3+u*4)*(1.5-u*1.25),3.85-u*3.9,0.5);o.rotation.set(u*5,u*7,0);}
+   else{o.position.set(Math.sign(Math.sin(i*7)||1)*(1.1+u*3.0),3.6-Math.sin(u*Math.PI)*1.1+u*0.7,0.4);o.rotation.set(u*9,u*4,u*6);}});
+  drift(g.userData.p,t,0.5);});
+// 7 tidur + pegas recoil + bulan
+beat(g=>{const bd=bed();bd.position.set(-0.2,-1.72,0);g.add(bd);g.userData.bd=bd;
+ const moon=S(0.9,C.goldL,2.35,3.0,-2.0);const cut=S(0.8,0x22302A,2.78,3.24,-1.85);g.add(moon,cut);
+ const coils=[];for(let i=0;i<9;i++){const c=TO(0.72,0.11,C.gold,2.55,-2.6+i*0.42,0.7);c.rotation.x=Math.PI/2;g.add(c);coils.push(c);}
+ const plate=B(1.9,0.22,1.9,C.sage,2.55,1.45,0.7);g.add(plate);
+ const p=particles(300,C.paper,0.055);g.add(p);g.userData.coils=coils;g.userData.plate=plate;g.userData.p=p;},
+ (g,t)=>{const sq=0.62+Math.abs(Math.sin(t*1.35))*0.55;
+  g.userData.coils.forEach((c,i)=>{c.position.y=-2.6+i*0.42*sq;c.scale.setScalar(1.12-sq*0.16);});
+  g.userData.plate.position.y=-2.6+9*0.42*sq+0.25;
+  g.userData.bd.userData.blanket.position.y=-0.32+Math.sin(t*1.25)*0.07;
+  drift(g.userData.p,t,0.35);});
+// 8 magasin waktu: kartu bulan beterbangan + kalender
+beat(g=>{const mag=B(2.0,4.4,0.9,C.ink,-1.7,-0.5,0);mag.rotation.z=0.16;g.add(mag);
+ for(let i=0;i<6;i++){const rib=B(2.1,0.24,0.98,C.sage,-1.7+Math.sin(0.16)*(1.6-i*0.64),1.15-i*0.64,0);rib.rotation.z=0.16;g.add(rib);}
+ const cards=[];for(let i=0;i<18;i++){const card=B(1.25,1.6,0.07,i%4?C.paper:C.gold);g.add(card);cards.push(card);}
+ const cal=B(2.7,3.2,0.18,C.paper,2.65,1.45,-1.6);g.add(cal);g.add(B(2.7,0.62,0.22,C.red,2.65,2.75,-1.55));
+ const p=particles(220,C.gold,0.06);g.add(p);g.userData={cards,p,mag};},
+ (g,t)=>{g.userData.cards.forEach((card,i)=>{const u=(t*0.16+i/18)%1;
+   card.position.set(-1.55+u*5.6,1.9+Math.sin(u*9+i)*1.15+u*1.4,0.6-u*1.4);
+   card.rotation.set(u*7+i,u*9,u*5);card.scale.setScalar(1-u*0.35);});
+  g.userData.mag.rotation.z=0.16+Math.sin(t*2.1)*0.045;drift(g.userData.p,t,0.7);});
+// 9 mesiu energi: api terkendali + makanan
+beat(g=>{const bowl=CY(1.85,1.15,0.85,C.sage,0,-2.55,0.5);g.add(bowl);
+ const foods=[];const fc=[C.gold,C.red,C.sageL,0xE8A87A,C.paper];
+ for(let i=0;i<11;i++){const f=S(0.42,fc[i%5],Math.sin(i*2.4)*1.15,-1.95+Math.abs(Math.sin(i*3))*0.35,0.5+Math.cos(i*2.4)*0.7);g.add(f);foods.push(f);}
+ const flames=[];const fl=[0xE07B39,C.gold,C.goldL];
+ for(let i=0;i<3;i++){const f=CO(1.25-i*0.32,3.4-i*0.65,fl[i],0,-0.15+i*0.25,-0.75);f.material.transparent=true;f.material.opacity=0.88;g.add(f);flames.push(f);}
+ const h=hero(1.1);h.position.set(2.55,-2.2,0.7);g.add(h);
+ const p=particles(380,C.gold,0.075,10,13);g.add(p);g.userData={flames,foods,h,p};},
+ (g,t)=>{g.userData.flames.forEach((f,i)=>{f.scale.set(1+Math.sin(t*7+i*2)*0.16,1+Math.sin(t*9.3+i*1.7)*0.24,1);f.rotation.y=t*(1.4+i*0.5);f.position.x=Math.sin(t*5.2+i)*0.14;});
+  g.userData.foods.forEach((f,i)=>{f.position.y=-1.95+Math.abs(Math.sin(t*2.6+i*1.3))*0.3;});
+  g.userData.h.position.y=-2.2+Math.abs(Math.sin(t*3.2))*0.3;
+  g.userData.h.userData.armL.rotation.z=2.4+Math.sin(t*3.2)*0.35;g.userData.h.userData.armR.rotation.z=-2.4-Math.cos(t*3.2)*0.35;
+  drift(g.userData.p,t,1.9);});
+// 10 barrel tubuh: tokoh berjalan jalur pagi
+beat(g=>{const h=hero(1.75);h.position.set(0,-0.55,0.5);g.add(h);g.userData.h=h;
+ const stones=[];for(let i=0;i<9;i++){const s=CY(0.85,0.95,0.22,i%2?C.linen:0xC9B18A,(i%2?0.75:-0.75),-3.05,2.6-i*1.05);g.add(s);stones.push(s);}
+ const trees=[];for(let i=0;i<7;i++){const tr=new THREE.Group();tr.add(CY(0.16,0.24,1.6,C.wood,0,0.8,0),S(0.95,C.sage,0,2.15,0),S(0.7,C.sageL,0.55,1.75,0.2));
+  tr.position.set(i%2?3.6:-3.6,-3.0,1.5-i*1.5);g.add(tr);trees.push(tr);}
+ const sun=S(0.9,C.gold,3.1,3.5,-3.2);g.add(sun);
+ const p=particles(220,C.sageL,0.06);g.add(p);g.userData.stones=stones;g.userData.trees=trees;g.userData.p=p;g.userData.sun=sun;},
+ (g,t)=>{const h=g.userData.h,s=Math.sin(t*4.6);
+  h.position.y=-0.55+Math.abs(Math.cos(t*4.6))*0.17;h.rotation.y=Math.sin(t*0.7)*0.18;
+  h.userData.legL.rotation.x=s*0.75;h.userData.legR.rotation.x=-s*0.75;
+  h.userData.armL.rotation.x=-s*0.65;h.userData.armR.rotation.x=s*0.65;
+  h.userData.shoeL.position.z=0.1+s*0.75;h.userData.shoeR.position.z=0.1-s*0.75;
+  g.userData.stones.forEach((st,i)=>{st.position.z=2.6-((i+t*1.35)%9)*1.05;});
+  g.userData.trees.forEach((tr,i)=>{tr.position.z=1.5-((i+t*0.85)%7)*1.5;tr.rotation.z=Math.sin(t*1.6+i)*0.035;});
+  drift(g.userData.p,t,1.1);});
+// 11 peluru fokus ke target
+beat(g=>{const cols=[C.paper,C.ink,C.sageL,C.red,C.gold];const rings=[];
+ cols.forEach((c,i)=>{const r=CY(2.65-i*0.5,2.65-i*0.5,0.24,c,0,0.55,-1.5+i*0.14);r.rotation.x=Math.PI/2;g.add(r);rings.push(r);});
+ const bullet=new THREE.Group();const body=CY(0.3,0.3,1.25,C.gold);body.rotation.x=Math.PI/2;
+ const tip=CO(0.3,0.75,C.goldL,0,0,-0.95);tip.rotation.x=-Math.PI/2;bullet.add(body,tip);g.add(bullet);
+ const trail=CY(0.09,0.3,3.4,C.gold,0,0,2.2);trail.rotation.x=Math.PI/2;trail.material.transparent=true;trail.material.opacity=0.55;bullet.add(trail);
+ const shock=TO(0.5,0.07,C.gold,0,0.55,-0.75);g.add(shock);
+ const p=particles(200,C.gold,0.06);g.add(p);g.userData={bullet,rings,shock,p};},
+ (g,t)=>{const u=(t*0.42)%1;const b=g.userData.bullet;
+  b.position.set(Math.sin(u*7)*0.35*(1-u),0.55+Math.cos(u*6)*0.3*(1-u),5.6-u*6.7);b.rotation.z=Math.sin(t*8)*0.08;
+  g.userData.shock.scale.setScalar(u>0.93?1+(u-0.93)*46:0.001);
+  g.userData.rings.forEach((r,i)=>{const sc=1+Math.sin(t*3.2-i*0.7)*0.022;r.scale.set(sc,sc,1);});
+  drift(g.userData.p,t,0.6);});
+// 12 iron sight ke bendera horizon
+beat(g=>{const rings=[];for(let i=0;i<4;i++){const r=TO(1.65-i*0.24,0.09,i%2?C.sage:C.ink,0,0.75,2.8-i*2.1);g.add(r);rings.push(r);}
+ g.add(B(0.09,2.7,0.09,C.ink,0,0.75,2.8),B(2.7,0.09,0.09,C.ink,0,0.75,2.8));
+ const post=B(0.14,1.15,0.14,C.ink,0,-0.35,2.8);g.add(post);
+ const hill=S(4.6,C.sageL,0,-5.9,-7.5);hill.scale.set(1.5,0.75,1);g.add(hill);
+ const fl=flag(0.35,0.75,-6.4,1.35);fl.userData.cloth.material=M(C.red);g.add(fl);
+ const star=S(0.42,C.goldL,0,2.6,-7.2);g.add(star);
+ const p=particles(240,C.gold,0.06);g.add(p);g.userData={rings,fl,star,p};},
+ (g,t)=>{g.userData.rings.forEach((r,i)=>{r.position.x=Math.sin(t*1.5+i*0.7)*0.13*(i+1)*0.4;r.position.y=0.75+Math.cos(t*1.3+i)*0.1*(i+1)*0.35;r.rotation.z=t*0.3*(i%2?1:-1);});
+  g.userData.fl.userData.cloth.rotation.y=Math.sin(t*4.4)*0.4;g.userData.fl.userData.cloth.scale.x=1+Math.sin(t*5.1)*0.12;
+  g.userData.star.scale.setScalar(1+Math.sin(t*3.6)*0.35);drift(g.userData.p,t,0.5);});
+// 13 medan pertempuran: kubah kaca ke jalur bendera
+beat(g=>{const dome=new THREE.Mesh(new THREE.SphereGeometry(3.1,28,18,0,Math.PI*2,0,Math.PI/2),
+  new THREE.MeshStandardMaterial({color:0xBFD4C8,transparent:true,opacity:0.3,wireframe:true}));dome.position.set(-2.2,-2.7,-1.2);g.add(dome);
+ const hills=[];for(let i=0;i<5;i++){const h=S(2.4-i*0.25,i%2?C.sageL:C.sage,-4.5+i*2.3,-4.1,-2.6-i*0.4);h.scale.set(1.35,0.72,1);g.add(h);hills.push(h);}
+ const stones=[];for(let i=0;i<8;i++){const s=CY(0.62,0.72,0.2,C.linen,-2.7+i*0.72,-2.95+Math.sin(i*1.2)*0.12,1.9-i*0.72);g.add(s);stones.push(s);}
+ const fl=flag(3.0,-1.15,-3.4,1.35);g.add(fl);
+ const h=hero(1.05);g.add(h);
+ const sun=S(1.0,C.gold,3.4,3.7,-3.6);g.add(sun);
+ const p=particles(300,C.gold,0.065);g.add(p);g.userData={dome,stones,fl,h,p};},
+ (g,t,lt,pr)=>{g.userData.dome.rotation.y=t*0.45;g.userData.dome.position.x=-2.2-pr*2.4;g.userData.dome.material.opacity=0.3-pr*0.24;
+  const u=Math.min(1,pr*1.15);const h=g.userData.h;
+  h.position.set(-2.7+u*5.2,-1.85+Math.abs(Math.sin(t*4.4))*0.16,1.9-u*4.4);
+  h.userData.legL.rotation.x=Math.sin(t*4.4)*0.7;h.userData.legR.rotation.x=-Math.sin(t*4.4)*0.7;
+  h.userData.armL.rotation.x=-Math.sin(t*4.4)*0.6;h.userData.armR.rotation.x=Math.sin(t*4.4)*0.6;
+  g.userData.fl.userData.cloth.rotation.y=Math.sin(t*4.8)*0.45;
+  g.userData.stones.forEach((s,i)=>{s.position.y=-2.95+Math.max(0,Math.sin(t*3-i*0.8))*0.13;});
+  drift(g.userData.p,t,0.65);});
+// 14 praktikkan: tangga empat langkah berurutan
+beat(g=>{const steps=[],icons=[];
+ const makers=[()=>CO(0.62,1.0,C.sage),()=>S(0.52,C.goldL),()=>B(0.95,1.1,0.16,C.paper),()=>CO(0.55,1.35,0xE07B39)];
+ for(let i=0;i<4;i++){const st=B(1.85,0.5+i*0.75,1.7,i%2?C.sageL:C.sage,-3.15+i*2.1,-3.15+(0.5+i*0.75)/2,0);g.add(st);steps.push(st);
+  const ic=makers[i]();ic.position.set(-3.15+i*2.1,-1.15+i*0.75,0);g.add(ic);icons.push(ic);}
+ const h=hero(1.0);g.add(h);
+ const p=particles(260,C.gold,0.065);g.add(p);g.userData={steps,icons,h,p};},
+ (g,t,lt,pr)=>{const seg=Math.min(3.999,pr*4),i=Math.floor(seg),f=seg-i;
+  const x0=-3.15+i*2.1,x1=-3.15+Math.min(3,i+1)*2.1;
+  const h=g.userData.h;h.position.set(x0+(x1-x0)*Math.min(1,f*1.6),-2.05+i*0.75+Math.abs(Math.sin(t*5.2))*0.22,0.95);
+  h.userData.legL.rotation.x=Math.sin(t*5.2)*0.75;h.userData.legR.rotation.x=-Math.sin(t*5.2)*0.75;
+  h.userData.armL.rotation.z=0.4+Math.sin(t*5.2)*0.4;h.userData.armR.rotation.z=-0.4-Math.sin(t*5.2)*0.4;
+  g.userData.icons.forEach((ic,j)=>{ic.position.y=-1.15+j*0.75+Math.abs(Math.sin(t*3+j*1.5))*0.3;ic.rotation.y=t*1.8+j;ic.scale.setScalar(j===i?1.35:1);});
+  drift(g.userData.p,t,0.7);});
+// 15 rawat + pilih medan: fajar, bendera, tokoh, senjata dirawat
+beat(g=>{const sun=S(1.65,C.gold,0,0.4,-4.2);g.add(sun);
+ const halo=TO(2.5,0.09,C.gold,0,0.4,-3.9);g.add(halo);
+ const hill=S(5.2,C.sage,0,-6.0,-3.4);hill.scale.set(1.5,0.8,1);g.add(hill);
+ const fl=flag(2.95,-1.2,-1.2,1.45);g.add(fl);
+ const h=hero(1.7);h.position.set(-0.9,-1.15,0.5);g.add(h);
+ const rifle=new THREE.Group();rifle.add(B(2.5,0.34,0.3,C.wood),CY(0.11,0.11,1.7,C.ink,1.9,0.16,0),B(0.5,0.7,0.26,C.ink,0.35,-0.45,0));
+ rifle.children[1].rotation.z=Math.PI/2;rifle.position.set(-0.85,-0.15,1.25);rifle.rotation.z=0.22;g.add(rifle);
+ const cloth=B(0.62,0.5,0.08,C.paper,0.5,0.35,1.45);g.add(cloth);
+ const p=particles(360,C.gold,0.07);g.add(p);g.userData={sun,halo,fl,h,rifle,cloth,p};},
+ (g,t)=>{g.userData.sun.position.y=0.4+Math.sin(Math.min(1,t/233)*Math.PI)*0.4+Math.sin(t*1.6)*0.08;
+  g.userData.halo.rotation.z=t*0.4;g.userData.halo.scale.setScalar(1+Math.sin(t*2.6)*0.07);
+  g.userData.fl.userData.cloth.rotation.y=Math.sin(t*5)*0.5;g.userData.fl.userData.cloth.scale.x=1+Math.sin(t*5.6)*0.14;
+  g.userData.h.position.y=-1.15+Math.sin(t*2)*0.09;
+  g.userData.h.userData.armR.rotation.z=-1.15+Math.sin(t*4.6)*0.4;
+  g.userData.cloth.position.x=0.5+Math.sin(t*4.6)*0.55;g.userData.cloth.position.y=0.35+Math.cos(t*4.6)*0.18;
+  g.userData.rifle.rotation.z=0.22+Math.sin(t*1.8)*0.035;drift(g.userData.p,t,0.6);});
+// caption chunks: maks 6 kata, putus di tanda baca
+const chunks=[];let cur=[];
+WORDS.forEach((w,i)=>{cur.push(i);if(cur.length>=6||/[.!?,]$/.test(w.word)){chunks.push(cur);cur=[];}});
+if(cur.length)chunks.push(cur);
+const titleEl=document.getElementById('title'),subEl=document.getElementById('sub'),capEl=document.getElementById('caption'),brandEl=document.getElementById('brand');
+let lastBeat=-1,lastChunk=-1,lastWord=-1;
+function render(t){
+ let bi=BEATS.findIndex(b=>t>=b[0]&&t<b[1]);if(bi<0)bi=14;
+ const [start,end,title,sub,bg,fg]=BEATS[bi];
+ groups.forEach((g,i)=>g.visible=i===bi);
+ const lt=t-start,pr=Math.min(1,lt/(end-start));
+ scene.background=new THREE.Color(bg);scene.fog.color.set(bg);
+ anims[bi](groups[bi],t,lt,pr);
+ const ang=Math.sin(t*0.32+bi*1.7)*0.23,dist=12.6-Math.sin(Math.min(1,lt/6)*Math.PI)*1.5;
+ camera.position.set(Math.sin(ang)*dist,1.15+Math.sin(t*0.55+bi)*0.75,Math.cos(ang)*dist);
+ camera.lookAt(0,0.1,0);
+ key.position.x=Math.sin(t*0.9)*6;key.position.y=6+Math.cos(t*0.7)*2;
+ if(bi!==lastBeat){lastBeat=bi;titleEl.textContent=title;subEl.textContent=sub;
+  titleEl.style.color=fg;brandEl.style.color=fg;
+  gsap.fromTo(titleEl,{y:70,opacity:0},{y:0,opacity:1,duration:0.7,ease:'back.out(1.6)'});}
+ titleEl.style.transform=`translateY(${Math.sin(t*1.5)*7}px)`;
+ let wi=WORDS.findIndex(w=>t>=w.start&&t<w.end);
+ if(wi<0){wi=WORDS.reduce((acc,w,i)=>w.start<=t?i:acc,0);}
+ const ci=chunks.findIndex(c=>c.includes(wi));
+ if(ci!==lastChunk||wi!==lastWord){lastChunk=ci;lastWord=wi;
+  capEl.innerHTML=chunks[ci].map(i=>i===wi?`<span class="on">${WORDS[i].word}</span>`:WORDS[i].word).join(' ');}
+ renderer.render(scene,camera);
+}
+const state={t:0};
+const tl=gsap.timeline({paused:true});
+tl.to(state,{t:233.72,duration:233.72,ease:'none',onUpdate:()=>render(state.t)},0);
+window.__timelines=window.__timelines||{};window.__timelines['human-weapon-id']=tl;
+const q=new URLSearchParams(location.search);
+render(q.get('t')?parseFloat(q.get('t')):0);
+window.__renderAt=render;
+</script></body></html>
