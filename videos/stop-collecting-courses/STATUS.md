@@ -8,6 +8,6 @@ stage sebelumnya berstatus diapprove.
 | Brief/Script | diapprove | 2026-12-21 | contract pilot Aura |
 | 1 Voice | diapprove | 2026-12-21 | Henry approve di chat, voice 27,168 detik |
 | 2 Words | diapprove | 2026-12-21 | Henry approve, timing 65 kata |
-| 3 Cues | diapprove | 2026-12-21 | Henry approve cues versi manusia komunitas; tambak hanya motif brand |
-| 4 Scene | belum |  | cues manusia komunitas diapprove; scene gouache kertas hangat dibangun ulang, stills+preview menunggu review Henry |
+| 3 Cues | diapprove | 2026-12-21 | Henry approve cues pixel fokus konten |
+| 4 Scene | belum |  | scene pixel dibangun dari standar visual, stills+preview menunggu review Henry |
 | 5 Render | belum |  |  |
