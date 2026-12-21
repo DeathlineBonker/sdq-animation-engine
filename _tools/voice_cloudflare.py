@@ -13,9 +13,9 @@ from pathlib import Path
 
 def read_performance_text(video: Path) -> str:
     """performance.md dibaca utuh persis; script.md tidak pernah dibaca TTS."""
-    f = video / "01_voice" / "performance.md"
+    f = video / "01-voice" / "input" / "performance.md"
     if not f.exists():
-        raise FileNotFoundError("01_voice/performance.md belum ada")
+        raise FileNotFoundError("01-voice/input/performance.md belum ada")
     return f.read_text().strip()
 
 
@@ -44,7 +44,8 @@ def run(video: Path) -> int:
     if len(audio) < 1000:
         print(f"respons Aura mencurigakan kecil ({len(audio)} byte): {audio[:200]!r}")
         return 1
-    out = video / "01_voice" / "voice.mp3"
+    out = video / "01-voice" / "output" / "voice.mp3"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(audio)
     print(f"voice.mp3 ditulis ({len(audio)} byte, {len(text)} karakter). "
           "Dengar penuh sebelum Words.")
