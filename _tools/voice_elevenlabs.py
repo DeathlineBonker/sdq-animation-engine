@@ -15,12 +15,13 @@ def run(video: Path) -> int:
     voice_id = os.environ.get("ELEVENLABS_VOICE_ID")
     if not key or not voice_id:
         print("ELEVENLABS_API_KEY / ELEVENLABS_VOICE_ID belum diisi"); return 1
-    script = (video / "01_voice" / "script.md").read_text()
-    m = re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S)
-    text = (m.group(1) if m else script).strip()
-    text = re.sub(r"^_.*_$", "", text, flags=re.M).strip()
+    f = video / "01_voice" / "performance.md"
+    if not f.exists():
+        print("01_voice/performance.md belum ada"); return 1
+    text = f.read_text().strip()
     if not text:
-        print("teks final script kosong"); return 1
+        print("performance.md kosong"); return 1
+    print("INPUT TTS PERSIS:\n" + text)
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}",
         data=json.dumps({"text": text,
