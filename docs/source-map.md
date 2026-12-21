@@ -2,9 +2,11 @@
 
 ## Dari Skool Clief Notes (metodologi, wajib diikuti)
 
-- Lima stage Voice, Words, Cues, Scene, Render dengan folder
-  `01_voice`, `02_transcript`, `03_cues`, `04_scene`, `05_render`;
-  brief/script direview sebelum Stage 1; review Henry di tiap stage.
+- Lima stage Voice, Words, Cues, Scene, Render; brief/script
+  direview sebelum Stage 1; review Henry di tiap stage.
+- Nama dan struktur folder ICM exact (`01-voice` sampai
+  `05-render`, tiap stage CONTEXT/references/input/output)
+  keputusan Henry 2026-12-21; stage Clief-nya sama.
 - File yang didemonstrasikan: `voice.mp3`, `transcript.md` + `words.json`,
   `cues.md`, scene dengan preview browser, MP4 + salinan kecil.
 - Satu folder baru per video; file peta root + README per stage;
