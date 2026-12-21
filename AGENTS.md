@@ -35,3 +35,11 @@ pemilik masalah, bukan ditambal di stage berikutnya.
 - Karakter/gaya bersama di `_shared/characters.md`, dipakai ulang semua video.
 - Mulai video baru: `python3 anim.py new <nama-video>`.
 - Ready check: `python3 anim.py check`.
+
+## Separation of concern (Henry, 2026-12-21)
+
+Satu file = satu pemilik = satu tujuan, di semua stage dan surface.
+Naskah manusia (`script.md`) dan naskah yang dibaca AI/TTS
+(`performance.md`) file terpisah. File konten berisi persis yang
+diproses stage berikutnya: tanpa catatan, tanpa parsing bagian.
+Instruksi hidup di README/template. Format file teks `.md`.
