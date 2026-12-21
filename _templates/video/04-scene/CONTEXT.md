@@ -41,3 +41,9 @@ Mesin: build timing mekanis, cek HyperFrames, ambil stills.
 | Deterministik | tidak ada random, timer, atau fetch jaringan |
 | Mendarat pada kata | perubahan visual pada kata pemicu cues |
 | Terbaca | teks di zona aman, tidak tumpang tindih |
+
+## Checklist gate (isi bukti, bukan klaim)
+- [ ] Brand/karakter final, tanpa placeholder atau PROPOSED-PENDING
+- [ ] Beat tersibuk dibaca: teks esensial terbaca, satu penekanan
+- [ ] Uji ukuran kecil lulus; ruang caption dan karakter aman
+- [ ] Preview bersuara direview; koreksi momen+kebutuhan+satu perubahan
