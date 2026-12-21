@@ -33,6 +33,28 @@ GATE = {"voice": "Brief/Script", "words": "1 Voice",
         "build": "3 Cues", "stills": "3 Cues", "render": "4 Scene"}
 
 
+BRAND_GATED = {"build", "stills", "render"}
+BRAND_BLOCKERS = ("placeholder", "belum ditentukan", "PROPOSED-PENDING")
+
+
+def brand_gate_ok(root: Path = ROOT) -> bool:
+    """Scene/render mustahil jalan selama brand placeholder atau
+    art style masih PROPOSED-PENDING menunggu pilihan Henry."""
+    for name in ("brand.md", "characters.md"):
+        f = root / "_shared" / name
+        if not f.is_file():
+            print(f"gate brand: _shared/{name} belum ada")
+            return False
+        text = f.read_text()
+        for marker in BRAND_BLOCKERS:
+            if marker.lower() in text.lower():
+                print(f"gate brand: _shared/{name} masih mengandung "
+                      f"'{marker}'; setup/art style belum final, "
+                      "scene dan render ditolak")
+                return False
+    return True
+
+
 def gate_ok(video: Path, cmd: str) -> bool:
     """Mesin membaca STATUS.md: stage sebelumnya harus diapprove."""
     row = GATE.get(cmd)
@@ -66,6 +88,8 @@ def main(argv):
         if not video.is_dir():
             print(f"folder video tidak ada: {video}"); return 1
         if cmd != "status" and not gate_ok(video, cmd):
+            return 1
+        if cmd in BRAND_GATED and not brand_gate_ok():
             return 1
         if cmd == "build":
             import build_scene; return build_scene.run(video)
