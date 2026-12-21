@@ -116,6 +116,30 @@ class TestWorkspace(unittest.TestCase):
                 self.assertTrue((base / "input").is_dir())
                 self.assertTrue((base / "output").is_dir())
 
+    def test_brand_gate_refuses_pending_and_passes_when_final(self):
+        # Gate brand: placeholder/PROPOSED-PENDING menolak scene dan
+        # render; sesudah penanda dihapus di salinan temp, lulus.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "anim_gate", ROOT / "anim.py")
+        anim = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(anim)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "_shared").mkdir()
+            (root / "_shared/brand.md").write_text(
+                "PROPOSED-PENDING art style")
+            (root / "_shared/characters.md").write_text("final")
+            self.assertFalse(anim.brand_gate_ok(root))
+            (root / "_shared/brand.md").write_text(
+                "Brand placeholder jujur, belum ditentukan")
+            self.assertFalse(anim.brand_gate_ok(root))
+            (root / "_shared/brand.md").write_text("Brand final Henry")
+            self.assertTrue(anim.brand_gate_ok(root))
+        # Keadaan repo sekarang: art style final Henry 2026-12-21,
+        # gate brand lulus (gate STATUS stage tetap terpisah).
+        self.assertTrue(anim.brand_gate_ok(ROOT))
+
     def test_example_render_if_present(self):
         mp4 = ROOT / "videos/contoh-pertama/05-render/output/contoh-pertama.mp4"
         if not mp4.is_file():
