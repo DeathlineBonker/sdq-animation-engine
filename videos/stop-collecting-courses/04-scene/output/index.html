@@ -16,7 +16,7 @@
                font-size:96px; font-weight:800; line-height:1.12;
                letter-spacing:1px; opacity:0; text-shadow:0 6px 24px rgba(0,0,0,.45); }
   #caption { top:1560px; height:240px; text-align:center; }
-  .cap-line { position:absolute; left:80px; right:80px; top:0;
+  .cap-line { position:absolute; left:60px; right:60px; top:0; background:rgba(10,22,32,.72); border-radius:28px; padding:22px 20px;
               font-size:56px; font-weight:700; line-height:1.35; opacity:0; }
   .cap-line .word { opacity:.32; }
 </style>
@@ -178,7 +178,7 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   gsap.set("#card", { x: 770, y: 1080, scale: 0.6, transformOrigin: "50% 50%" });
   gsap.set("#brain", { x: 540, y: 700, scale: 0.7, transformOrigin: "50% 50%" });
   gsap.set("#flag", { y: 240, opacity: 0 });
-  gsap.set("#fish", { x: 300, y: 1560 });
+  gsap.set("#fish", { x: 300, y: 1560, scale: 1.7, transformOrigin: "50% 50%" });
 
   document.querySelectorAll(".box").forEach(function(b, i){
     tl.to(b, { attr: { transform: "translate(" + b.dataset.x + " " + b.dataset.y +
@@ -230,7 +230,7 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   tl.to("#flag", { y: 0, opacity: 1, duration: 0.55, ease: "back.out(2)" }, 17.4);
   tl.to("#camera", { x: -40, duration: 4.6, ease: "sine.inOut" }, 13.2);
 
-  tl.to("#hero", { x: 760, duration: 0.7, ease: "sine.out" }, 18.2);
+  tl.to("#hero", { x: 700, duration: 0.7, ease: "sine.out" }, 18.2);
   tl.to("#card", { x: 330, y: 980, duration: 0.6 }, 18.2);
   tl.fromTo("#stamp", { opacity: 0, scale: 2.4, rotation: -18,
                         transformOrigin: "50% 50%" },
