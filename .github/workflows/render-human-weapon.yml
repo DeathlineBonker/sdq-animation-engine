@@ -2,6 +2,11 @@ name: render-human-weapon
 
 on:
   workflow_dispatch:
+    inputs:
+      pilot:
+        description: "Render satu chunk pilot saja (chunk 01)"
+        type: boolean
+        default: false
   push:
     paths:
       - "contents/human-weapon-id/**"
@@ -9,6 +14,7 @@ on:
 
 jobs:
   render:
+    if: ${{ !inputs.pilot }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -61,6 +67,7 @@ jobs:
           if-no-files-found: error
 
   merge:
+    if: ${{ !inputs.pilot }}
     needs: render
     runs-on: ubuntu-latest
     steps:
@@ -83,3 +90,47 @@ jobs:
           name: final-silent
           path: final-silent.mp4
           if-no-files-found: error
+
+  pilot:
+    if: ${{ inputs.pilot }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install deps
+        working-directory: contents/human-weapon-id
+        run: npm install --no-audit --no-fund
+      - name: Install Chrome system deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg > /dev/null 2>&1 || sudo apt-get install -y libnss3 libgbm1 libasound2 ffmpeg
+      - name: Ensure browser for hyperframes
+        working-directory: contents/human-weapon-id
+        run: ./node_modules/.bin/hyperframes browser ensure
+      - name: Render pilot chunk 01 (0-16.3s)
+        working-directory: contents/human-weapon-id
+        run: node render-chunk.mjs 0 16.3 chunk-01.mp4 2>&1 | tee render-pilot.log; test -f chunk-01.mp4
+      - name: Probe pilot chunk
+        working-directory: contents/human-weapon-id
+        run: |
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=noprint_wrappers=1 chunk-01.mp4 | tee pilot-probe.txt
+          ls -la chunk-01.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pilot-chunk-01
+          path: |
+            contents/human-weapon-id/chunk-01.mp4
+            contents/human-weapon-id/pilot-probe.txt
+          if-no-files-found: error
+      - name: Commit pilot proof to repo
+        run: |
+          mkdir -p contents/human-weapon-id/proof
+          cp contents/human-weapon-id/chunk-01.mp4 contents/human-weapon-id/proof/pilot-chunk-01.mp4
+          cp contents/human-weapon-id/pilot-probe.txt contents/human-weapon-id/proof/pilot-probe.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contents/human-weapon-id/proof/
+          git commit -m "proof: pilot chunk 01 render [skip ci]"
+          git push
