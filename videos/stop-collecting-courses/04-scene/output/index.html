@@ -10,11 +10,11 @@
   #bg { position:absolute; inset:0; background:#10233a; }
   #ground { position:absolute; left:0; right:0; top:1390px; height:530px;
             background:#14532d; border-top:14px solid #22c55e; }
-  #pond { position:absolute; left:40px; right:40px; top:1240px; height:330px;
+  #pond { position:absolute; left:40px; right:40px; top:1170px; height:300px;
           background:#0ea5e9; border-radius:50%; opacity:0;
           box-shadow:inset 0 -40px 0 rgba(2,80,130,.45); }
   #keyword { position:absolute; top:120px; left:50px; right:50px; text-align:center;
-             color:#fff; font-size:104px; font-weight:900; line-height:1.08;
+             color:#fff; font-size:96px; font-weight:900; line-height:1.08;
              letter-spacing:1px; text-shadow:0 8px 0 rgba(0,0,0,.25); }
   #caption { position:absolute; top:1560px; left:60px; right:60px; text-align:center;
              background:rgba(5,15,25,.82); border-radius:36px; padding:34px 40px;
@@ -36,7 +36,7 @@
            color:#dc2626; border:14px solid #dc2626; border-radius:24px;
            padding:6px 34px; transform:rotate(-14deg); opacity:0;
            background:rgba(255,255,255,.25); }
-  #brain { position:absolute; left:230px; top:330px; width:620px; opacity:0; }
+  #brain { position:absolute; left:230px; top:380px; width:620px; opacity:0; }
   #flagpole { position:absolute; right:170px; top:760px; width:22px; height:640px;
               background:#e5e7eb; opacity:0; }
   #flagcloth { position:absolute; left:22px; top:0; width:230px; height:140px;
@@ -94,11 +94,11 @@
           stroke-width="56" stroke-linecap="round"/>
   </svg>
 
-  <div class="box" id="box1" style="left:60px;top:-320px">COURSE</div>
-  <div class="box" id="box2" style="left:430px;top:-320px">COURSE</div>
-  <div class="box" id="box3" style="left:210px;top:-320px">COURSE</div>
-  <div class="box" id="box4" style="left:560px;top:-320px">COURSE</div>
-  <div class="box" id="box5" style="left:330px;top:-320px">COURSE</div>
+  <div class="box" id="box1" style="left:60px;top:0px">COURSE</div>
+  <div class="box" id="box2" style="left:430px;top:0px">COURSE</div>
+  <div class="box" id="box3" style="left:210px;top:0px">COURSE</div>
+  <div class="box" id="box4" style="left:560px;top:0px">COURSE</div>
+  <div class="box" id="box5" style="left:330px;top:0px">COURSE</div>
 
   <svg id="fish" viewBox="0 0 460 240">
     <path d="M60 120 Q190 10 340 120 Q190 230 60 120 Z" fill="#fb923c"/>
@@ -125,22 +125,8 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   const tl = gsap.timeline({ paused: true });
   const bgColors = { buried:"#10233a", card:"#122c47", brain:"#1b2440",
                      run:"#0f3524", done:"#274d1d", pond:"#0c3a54" };
-  // Keyword + caption per beat built at load (deterministic on seek,
-  // no timeline callbacks), toggled by the timeline.
-  const kwBox = document.getElementById("keyword");
-  const cap = document.getElementById("caption");
   TIMING.beats.forEach(b => {
-    const kw = document.createElement("div");
-    kw.id = "kw-" + b.cue; kw.textContent = b.onscreen;
-    kw.style.cssText = "position:absolute;left:0;right:0;top:0;opacity:0";
-    kwBox.appendChild(kw);
     const ws = TIMING.words.filter(w => w.start >= b.start - .01 && w.start < b.end - .01);
-    const line = document.createElement("div");
-    line.id = "cap-" + b.cue;
-    line.style.cssText = "position:absolute;left:40px;right:40px;top:34px;opacity:0";
-    line.innerHTML = ws.map((w, i) =>
-      '<span class="word" id="cw' + b.cue + i + '">' + w.word + "</span>").join(" ");
-    cap.appendChild(line);
     tl.to("#bg", { backgroundColor: bgColors[b.cue] || "#10233a",
                    duration: 0.6 }, b.start);
     tl.fromTo("#kw-" + b.cue, { opacity: 0, y: -50, scale: .92 },
@@ -152,14 +138,14 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
     ws.forEach((w, i) => tl.to("#cw" + b.cue + i,
       { opacity: 1, duration: .08 }, w.start));
   });
-  cap.style.minHeight = "190px";
 
   // Beat buried: big boxes fall and bury hero, stop at "Stop" decision
   const falls = [["#box1", 880, -8, 0.0], ["#box2", 900, 6, 0.35],
                  ["#box3", 640, -5, 0.7], ["#box4", 880, 9, 1.05],
                  ["#box5", 430, -4, 1.4]];
   falls.forEach(([id, y, rot, t]) =>
-    tl.to(id, { y: y + 320, rotation: rot, duration: .55, ease: "bounce.out" }, t));
+    tl.fromTo(id, { y: -340, rotation: 0 },
+      { y: y, rotation: rot, duration: .55, ease: "bounce.out" }, t));
   tl.to("#hero", { y: 26, scaleY: .94, transformOrigin: "50% 100%",
                    duration: .3 }, 1.9);
   tl.to("#mouth", { attr: { d: "M222 262 Q270 232 318 262" }, duration: .2 }, 1.9);
@@ -214,14 +200,7 @@ const TIMING = {"duration": 27.86, "words": [{"word": "Stop", "start": 0.0, "end
   tl.to("#hero", { x: 300, duration: .7, ease: "power2.out" }, B.done.start);
   tl.fromTo("#stamp", { opacity: 0, scale: 2.4 },
     { opacity: 1, scale: 1, duration: .32, ease: "power4.in" }, B.done.start + .5);
-  const colors = ["#f59e0b", "#22c55e", "#38bdf8", "#f472b6", "#facc15"];
   for (let i = 0; i < 26; i++) {
-    const d = document.createElement("div");
-    d.className = "confetti"; d.id = "cf" + i;
-    d.style.background = colors[i % colors.length];
-    d.style.left = (120 + (i * 37) % 840) + "px";
-    d.style.top = "430px";
-    document.getElementById("root").appendChild(d);
     tl.fromTo("#cf" + i, { opacity: 1, y: 0, rotation: 0 },
       { y: 620 + (i % 5) * 70, x: ((i % 7) - 3) * 46,
         rotation: 260 + i * 23, opacity: 0, duration: 1.5,
