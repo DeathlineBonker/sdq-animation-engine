@@ -26,24 +26,28 @@ GitHub Actions, dan setiap stage berhenti untuk review/refine Henry.
 
 Brief/script direview sebelum Stage 1, lalu berurutan:
 
-1. **Voice** `01_voice/` — script disetujui jadi `voice.mp3`,
+1. **Voice** `01-voice/` — script disetujui jadi `voice.mp3`,
    didengar penuh melawan script.
-2. **Words** `02_transcript/` — audio jadi `transcript.md` +
+2. **Words** `02-words/` — audio jadi `transcript.md` +
    `words.json` timing per kata; timing ini sumber kebenaran caption.
-3. **Cues** `03_cues/` — storyboard per beat dari frasa bertiming:
+3. **Cues** `03-cues/` — storyboard per beat dari frasa bertiming:
    waktu, kata pemicu, adegan, aksi, kamera, transisi, teks layar.
    Diapprove sebelum scene.
-4. **Scene** `04_scene/` — adegan deterministik; still frame
+4. **Scene** `04-scene/` — adegan deterministik; still frame
    awal/tengah/akhir tiap beat dicek, perubahan visual harus
    mendarat pada kata yang dimaksud.
-5. **Render** `05_render/` — MP4 + salinan phone, ditonton penuh
+5. **Render** `05-render/` — MP4 + salinan phone, ditonton penuh
    dengan suara; masalah dicatat per detik, diperbaiki di stage
    pemiliknya.
 
-ICM: satu folder satu tugas, kontrak masuk/proses/keluar/cek,
-status review di `STATUS.md` per video, template untuk video baru,
-factory (`_shared`, `_templates`, `_tools`) terpisah dari produk
-(`videos/<nama>/`).
+ICM exact (restruktur 2026-12-21, Henry): Layer 0 AGENTS.md peta,
+Layer 1 CONTEXT.md routing, Layer 2 CONTEXT.md kontrak per stage
+(Inputs bagian persis/Process/Outputs/Checkpoint/Audit), Layer 3
+references/ + `_shared/` aturan pabrik, Layer 4 input/ bahan dan
+output/ hasil per stage. Manusia memastikan aturan/workflow dan
+mereview output tiap stage; AI menulis draft/scene; mesin job,
+validasi, pindah file, sync. Struktur folder lama dihapus total,
+satu sistem, tidak ada alias.
 
 ## Keputusan yang sudah diambil
 
@@ -146,3 +150,5 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 | 2026-12-21 | Repo public sdq-animation-engine + voice | Job langsung jalan, 401 salah transkripsi secret, token di-roll, sukses 1m9s, voice 28,7s LFS | Gate Stage 1 Henry; secret disalin = titik gagal berulang |
 
 | 2026-12-21 | Research Space kolaborasi + Fase 0+1 | Doable: Worker gateway pemegang secret, GitHub Actions mesin, Space papan stage; Telegram pintu berikutnya | Contract gateway dieksekusi |
+
+| 2026-12-21 | Restruktur ICM exact satu sistem | Stage 01-voice..05-render, CONTEXT/references/input/output tiap stage di template+pilot+contoh, gate STATUS dibaca mesin, artifact workflow semua output | Struktur lama dihapus; Space dan workflow install menyusul di permukaan Henry |
