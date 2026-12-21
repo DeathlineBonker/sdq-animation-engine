@@ -152,3 +152,4 @@ Prioritas batch perbaikan berikutnya: (1) cache Actions,
 | 2026-12-21 | Research Space kolaborasi + Fase 0+1 | Doable: Worker gateway pemegang secret, GitHub Actions mesin, Space papan stage; Telegram pintu berikutnya | Contract gateway dieksekusi |
 
 | 2026-12-21 | Restruktur ICM exact satu sistem | Stage 01-voice..05-render, CONTEXT/references/input/output tiap stage di template+pilot+contoh, gate STATUS dibaca mesin, artifact workflow semua output | Struktur lama dihapus; Space dan workflow install menyusul di permukaan Henry |
+| 2026-12-21 | Perbaikan Cues/Scene cara Jake | Cues prosa metafora+filosofi+momen kunci+alur warna, compiled-cues.json dari words.json mismatch nol, scene tokoh besar satu penekanan per beat | Stills+preview bersuara untuk review Henry sebelum render final |
