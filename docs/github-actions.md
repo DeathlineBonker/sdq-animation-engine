@@ -5,7 +5,7 @@ Workflow: `.github/workflows/animation.yml`, dipicu manual
 
 ## Memicu
 
-1. Commit asset video ke repo (mis. `videos/nama-video/01_voice/voice.mp3`).
+1. Commit asset video ke repo (mis. `videos/nama-video/01-voice/output/voice.mp3`).
 2. Tab **Actions** → **animation** → **Run workflow**.
 3. Isi `video` (nama folder di `videos/`) dan pilih `job`:
    `voice` (Aura TTS dari script), `words` (transcript),
