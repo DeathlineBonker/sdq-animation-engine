@@ -44,8 +44,11 @@ def _hf(*args) -> int:
 
 def beat_times(video: Path) -> list:
     """Awal/tengah/akhir tiap beat cues, untuk review Stage 4."""
-    import build_scene
-    beats = build_scene.parse_cues((video / "03-cues" / "output" / "cues.md").read_text())
+    import build_scene, json
+    words = json.loads((video / "02-words" / "output" / "words.json").read_text())
+    beats = build_scene.compile_cues(
+        build_scene.parse_cues((video / "03-cues" / "output" / "cues.md").read_text()),
+        words)
     times = []
     for b in beats:
         times += [round(b["start"] + 0.05, 2),
