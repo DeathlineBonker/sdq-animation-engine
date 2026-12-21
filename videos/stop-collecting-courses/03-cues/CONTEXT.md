@@ -36,3 +36,9 @@ Mesin: validasi waktu beat di dalam durasi voice.
 | Waktu nyata | tiap beat mulai pada kata pemicu di words.json |
 | Cakupan | beat menutup durasi voice tanpa celah besar |
 | Spesifikasi | cues menyebut apa dan kapan, bukan cara kode |
+
+## Checklist gate (isi bukti, bukan klaim)
+- [ ] Metafora inti bekerja tanpa suara; momen kunci dan alur warna ada
+- [ ] Tiap beat: frasa persis, tugas visual, posisi tercek di audio
+- [ ] Compiled cues cocok semua; mismatch dilaporkan, bukan disembunyikan
+- [ ] Henry review cues versi ini; approval versi lama tidak berlaku
