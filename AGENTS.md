@@ -1,45 +1,51 @@
-# AGENTS.md — Peta Workspace Animasi
+# AGENTS.md — Layer 0: Peta Workspace
 
-Workspace ini memproduksi animasi lima stage mengikuti metodologi Skool
-Clief Notes. Baca file ini setiap kali membuka workspace.
+Workspace produksi animasi lima stage Clief Notes, struktur ICM
+exact. Baca file ini setiap membuka workspace; routing tugas di
+`CONTEXT.md`, kontrak tiap stage di `CONTEXT.md` folder stage.
 
-## Lima stage (berurutan, berhenti untuk review Henry di tiap stage)
+## Peta folder
 
-1. **Voice** `01_voice/` — script disetujui menjadi `voice.mp3` yang disetujui.
-2. **Words** `02_transcript/` — audio menjadi `transcript.md` + `words.json` tercek.
-3. **Cues** `03_cues/` — transcript menjadi `cues.md` yang disetujui.
-4. **Scene** `04_scene/` — cues menjadi komposisi HyperFrames `index.html`;
-   timing dibangun mekanis dari words.json + cues (`anim.py build`),
-   still frame per beat dicek sebelum render final.
-5. **Render** `05_render/` — scene + audio menjadi MP4 + salinan kecil, ditonton penuh.
+```
+AGENTS.md  CONTEXT.md  README.md     Layer 0-1: peta + routing
+_shared/                             Layer 3 pabrik: brand, karakter,
+                                     platform, aturan scene canonical
+setup/questionnaire.md               konfigurasi pabrik sekali
+_templates/video/                    cetakan video baru
+_tools/  anim.py                     mesin stage, satu pintu perintah
+gateway/                             Worker studio.ilhamsafari.com
+videos/<slug>/                       produk per video
+  brief.md  STATUS.md
+  01-voice/ 02-words/ 03-cues/ 04-scene/ 05-render/
+    CONTEXT.md    kontrak stage: Inputs/Process/Outputs/Checkpoint/Audit
+    references/   aturan stage (Layer 3)
+    input/        bahan stage ini
+    output/       hasil stage ini, input stage berikutnya
+```
 
-Brief dan script direview **sebelum** Stage 1. Perbaikan dilakukan di stage
-pemilik masalah, bukan ditambal di stage berikutnya.
+## Routing
 
-## Aturan
+| Tugas | Pergi ke |
+|---|---|
+| Tugas apa pun | `CONTEXT.md` root |
+| Kerja satu stage | `videos/<slug>/<stage>/CONTEXT.md` |
+| Aturan bersama | `_shared/` |
+| Video baru | `python3 anim.py new <slug>` |
+| Ready check | `python3 anim.py check` |
 
-- Satu folder baru per video di `videos/<nama-video>/`; jangan menimpa video lain.
-- Tempat kerja adalah repo GitHub ini. Setiap perubahan di-commit ke sini
-  dan dicek dari sini: script, voice, timing caption, storyboard per beat,
-  scene, stills, render. Salinan lokal agent hanya staging sementara,
-  bukan sumber kebenaran; yang tidak ter-commit dianggap belum ada.
-- Semua asset persist di repo ini (biner besar lewat Git LFS). Rahasia tidak
-  pernah masuk repo: kunci hanya di `.env` lokal atau GitHub Actions Secrets.
-- Jangan install apa pun atau membuat akun tanpa izin Henry dulu.
-- HyperFrames adalah pilihan alat kita untuk Stage 4–5, bukan ajaran Skool.
-  GSAP dan font dibundel lokal; tidak ada CDN saat render.
-- Render resmi di GitHub Actions (`.github/workflows/animation.yml`);
-  lokal hanya untuk cek cepat lewat `anim.py`.
-- Status review hidup di `videos/<nama-video>/STATUS.md`; stage berikutnya
-  tidak dibuat sebelum stage sebelumnya diapprove Henry di file itu.
-- Karakter/gaya bersama di `_shared/characters.md`, dipakai ulang semua video.
-- Mulai video baru: `python3 anim.py new <nama-video>`.
-- Ready check: `python3 anim.py check`.
+## Aturan yang tidak berubah
 
-## Separation of concern (Henry, 2026-12-21)
-
-Satu file = satu pemilik = satu tujuan, di semua stage dan surface.
-Naskah manusia (`script.md`) dan naskah yang dibaca AI/TTS
-(`performance.md`) file terpisah. File konten berisi persis yang
-diproses stage berikutnya: tanpa catatan, tanpa parsing bagian.
-Instruksi hidup di README/template. Format file teks `.md`.
+- Manusia memastikan aturan/workflow benar dan mereview output
+  tiap stage; AI menulis draft dan scene; mesin menjalankan job,
+  validasi, pindah file, dan sync. Manusia tidak mengetik jalur.
+- Stage berikutnya tidak jalan sebelum stage sebelumnya
+  diapprove Henry di `STATUS.md`; mesin membaca status itu.
+- Satu file satu pemilik: instruksi di CONTEXT.md, aturan di
+  references/_shared, bahan di input/, hasil di output/.
+  `script.md` manusia dan `performance.md` TTS file terpisah.
+- Repo GitHub ini tempat kerja; yang tidak ter-commit belum ada.
+  Biner besar lewat Git LFS; rahasia hanya env/Actions Secrets.
+- HyperFrames pilihan alat kita Stage 4-5, bukan ajaran Skool.
+  GSAP dan font lokal, tidak ada CDN saat render.
+- Render resmi GitHub Actions; jangan install atau buat akun
+  tanpa izin Henry. Perbaikan di stage pemilik masalah.
