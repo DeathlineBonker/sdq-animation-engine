@@ -78,7 +78,7 @@ def run(video: Path) -> int:
     body = []
     for start, end in lines:
         seg_words = [w["word"] for w in words
-                     if start - 0.01 <= w["start"] < end + 0.01]
+                     if start - 0.01 <= w["start"] < end - 0.01 or (start == lines[-1][0] and w["start"] >= start - 0.01)]
         if seg_words:
             body.append(f"[{start:07.2f}–{end:07.2f}] "
                         + " ".join(seg_words))
