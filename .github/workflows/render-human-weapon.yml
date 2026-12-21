@@ -14,7 +14,7 @@ on:
 
 jobs:
   render:
-    if: ${{ !inputs.pilot }}
+    if: ${{ !inputs.pilot && !contains(github.event.head_commit.message, '[pilot]') }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -67,7 +67,7 @@ jobs:
           if-no-files-found: error
 
   merge:
-    if: ${{ !inputs.pilot }}
+    if: ${{ !inputs.pilot && !contains(github.event.head_commit.message, '[pilot]') }}
     needs: render
     runs-on: ubuntu-latest
     steps:
@@ -92,7 +92,7 @@ jobs:
           if-no-files-found: error
 
   pilot:
-    if: ${{ inputs.pilot }}
+    if: ${{ inputs.pilot || contains(github.event.head_commit.message, '[pilot]') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
