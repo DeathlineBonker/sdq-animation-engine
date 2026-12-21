@@ -17,7 +17,9 @@ def run(video: Path) -> int:
     if not account or not token:
         print("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN belum diisi"); return 1
     script = (video / "01_voice" / "script.md").read_text()
-    m = re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S)
+    # Teks performa didahulukan: tanda bacanya panduan jeda Aura.
+    m = (re.search(r"## Teks performa[^\n]*\n(.+)", script, re.S)
+         or re.search(r"## Teks final yang disetujui\s*(.+)", script, re.S))
     text = (m.group(1) if m else script).strip()
     text = re.sub(r"^_.*_$\n?", "", text, flags=re.M).strip()
     if not text:
