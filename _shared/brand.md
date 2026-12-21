@@ -18,8 +18,7 @@ Inggris dulu karena TTS Cloudflare hanya Inggris. Setup per
 project content supaya mudah diganti nanti.
 
 ## Warna dan dunia visual
-Ilustrasi di atas kertas hangat seperti banner tambak dan cover
-course: krem kertas, hijau sage lembut, air tambak hijau pucat,
+Dunia pixel berlapis: krem kertas, hijau sage lembut,
 sinar matahari pagi, grain kertas, bentuk organik membulat,
 tenang, tidak neon, tidak SaaS generik. Latar terang kertas
 hangat, bukan gelap navy.
@@ -27,11 +26,9 @@ Token resmi Design.md: kertas #FBF9F5, linen #F4F0E8, tinta
 #1C1A18, sage kering #3F5244, sage lembut #7C9282, garis #E3DDD3.
 
 ## Art style
-Final pilihan Henry 2026-12-21: gouache kertas hangat dengan
-disiplin gerak paper cut-out. Dunia warna, bentuk, dan tekstur
-mengikuti banner tambak; karakter dibangun sebagai potongan
-berlapis yang sendinya bergerak; grain kertas di atas semuanya
-menyatukan. Bukan flat vector generik, bukan pixel art.
+Final pilihan Henry 2026-12-21: pixel kecil berlapis dengan
+karakter sprite persisten; lingkungan dynamic per konten.
+Standar lengkap _shared/visual-standard.md.
 
 ## Font
 Satu font sans tebal bersih yang enak dibaca, konsisten untuk
@@ -40,7 +37,7 @@ terbaca di ukuran kecil.
 
 ## Penutup brand
 Transisi SDQ menjadi Self Dev Quest: animasi loop kreatif satu
-aset dipakai berulang tiap content, tambak, ikan melompat,
+aset dipakai berulang tiap content,
 tulisan Self Dev Quest. Bukan dibuat ulang per video.
 
 ## Format
