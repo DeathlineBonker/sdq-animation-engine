@@ -1,0 +1,82 @@
+name: animation
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Nama folder video di videos/"
+        required: true
+        type: string
+      job:
+        description: "Pekerjaan yang dijalankan"
+        required: true
+        type: choice
+        options: [voice, words, stills, render, check]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: animation-${{ inputs.video }}
+  cancel-in-progress: false
+
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  DO_NOT_TRACK: "1"
+
+jobs:
+  animation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependensi Node
+        run: npm ci
+      - name: Cache model Whisper
+        if: inputs.job == 'words'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Install dependensi Python
+        if: inputs.job == 'words'
+        run: pip install -r requirements.txt
+      - name: Jalankan job
+        run: python3 anim.py ${{ inputs.job }} videos/${{ inputs.video }}
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Upload artifact
+        if: inputs.job != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.video }}-${{ inputs.job }}
+          path: |
+            videos/${{ inputs.video }}/02_transcript/
+            videos/${{ inputs.video }}/05_render/
+          if-no-files-found: warn
+      - name: Commit hasil kembali ke repo
+        if: inputs.job != 'check'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install
+          git add "videos/${{ inputs.video }}"
+          if git diff --cached --quiet; then
+            echo "tidak ada hasil baru untuk di-commit"
+          else
+            git commit -m "[skip ci] ${{ inputs.job }}: videos/${{ inputs.video }}"
+            git push
+          fi
