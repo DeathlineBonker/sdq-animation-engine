@@ -1,7 +1,7 @@
 """Stage Scene/Render: pembungkus CLI HyperFrames.
 
 Menyiapkan salinan staging assets/voice.mp3 + assets/gsap.min.js di folder
-scene (asli persist di 01_voice dan node_modules), menjalankan check,
+scene (asli persist di 01-voice/output dan node_modules), menjalankan check,
 snapshot stills, render MP4 + salinan kecil, verifikasi FFprobe.
 Telemetry HyperFrames dimatikan.
 """
@@ -23,10 +23,10 @@ if os.environ.get("HYPERFRAMES_HOME"):
 
 
 def _prepare(video: Path) -> Path:
-    scene = video / "04_scene"
+    scene = video / "04-scene" / "output"
     assets = scene / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    voice = video / "01_voice" / "voice.mp3"
+    voice = video / "01-voice" / "output" / "voice.mp3"
     if voice.is_file():
         shutil.copyfile(voice, assets / "voice.mp3")
     gsap = ROOT / "node_modules" / "gsap" / "dist" / "gsap.min.js"
@@ -45,7 +45,7 @@ def _hf(*args) -> int:
 def beat_times(video: Path) -> list:
     """Awal/tengah/akhir tiap beat cues, untuk review Stage 4."""
     import build_scene
-    beats = build_scene.parse_cues((video / "03_cues" / "cues.md").read_text())
+    beats = build_scene.parse_cues((video / "03-cues" / "output" / "cues.md").read_text())
     times = []
     for b in beats:
         times += [round(b["start"] + 0.05, 2),
@@ -56,7 +56,7 @@ def beat_times(video: Path) -> list:
 
 def stills(video: Path) -> int:
     scene = _prepare(video)
-    out = video / "05_render" / "stills"
+    out = video / "05-render" / "output" / "stills"
     out.mkdir(parents=True, exist_ok=True)
     rc = _hf("check", str(scene))
     if rc != 0:
@@ -69,7 +69,7 @@ def stills(video: Path) -> int:
 
 def render(video: Path) -> int:
     scene = _prepare(video)
-    out_dir = video / "05_render"
+    out_dir = video / "05-render" / "output"
     out_dir.mkdir(parents=True, exist_ok=True)
     rc = _hf("check", str(scene))
     if rc != 0:
