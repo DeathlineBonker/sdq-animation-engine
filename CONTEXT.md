@@ -21,3 +21,13 @@
 | Sumber metodologi vs pilihan kita | `docs/source-map.md` | seluruh file |
 | Job GitHub Actions | `docs/github-actions.md` | seluruh file |
 | Blueprint dan log eksperimen | `BLUEPRINT.md` | bagian terkait |
+
+## Trigger
+
+- `setup`: jalankan questionnaire sekali, semua pertanyaan
+  sekaligus, tulis jawaban ke `_shared/brand.md` dan
+  `_shared/characters.md`; placeholder atau penanda
+  PROPOSED-PENDING memblokir job scene dan render di mesin.
+- `status`: baca `videos/<slug>/STATUS.md`, laporkan gate tiap
+  stage apa adanya, termasuk superseded dan yang menunggu
+  review manusia; jangan klaim stage lewat tanpa bukti file.
