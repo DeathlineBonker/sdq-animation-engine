@@ -12,4 +12,4 @@
   Perubahan visual mendarat pada kata yang dimaksud di cues.
 - Konten di dalam 90% action-safe; caption/teks kunci di 80% title-safe.
 - Cek sebelum render: `python3 anim.py stills videos/<nama>` dan
-  `npx hyperframes check videos/<nama>/04_scene`.
+  `npx hyperframes check videos/<nama>/04-scene/output`.
