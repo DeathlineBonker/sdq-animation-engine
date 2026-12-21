@@ -64,8 +64,11 @@ jobs:
         with:
           name: ${{ inputs.video }}-${{ inputs.job }}
           path: |
-            videos/${{ inputs.video }}/02_transcript/
-            videos/${{ inputs.video }}/05_render/
+            videos/${{ inputs.video }}/01-voice/output/
+            videos/${{ inputs.video }}/02-words/output/
+            videos/${{ inputs.video }}/03-cues/output/
+            videos/${{ inputs.video }}/04-scene/output/
+            videos/${{ inputs.video }}/05-render/output/
           if-no-files-found: warn
       - name: Commit hasil kembali ke repo
         if: inputs.job != 'check'
