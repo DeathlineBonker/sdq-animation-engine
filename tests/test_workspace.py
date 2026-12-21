@@ -62,15 +62,16 @@ class TestWorkspace(unittest.TestCase):
             self.assertEqual(render.beat_times(video),
                              [0.05, 1.0, 1.95, 2.55, 4.25, 5.95])
 
-    def test_performance_text_excludes_notes(self):
+    def test_performance_file_read_exactly(self):
+        # Separation: TTS membaca performance.md utuh, script.md tidak pernah.
         sys.path.insert(0, str(ROOT / "_tools"))
         import voice_cloudflare
-        script = (ROOT / "videos/stop-collecting-courses/01_voice"
-                  / "script.md").read_text()
-        text = voice_cloudflare.extract_performance_text(script)
-        self.assertTrue(text.startswith("Stop collecting courses"))
-        self.assertNotIn("panduan jeda", text)
-        self.assertNotIn("naskah presenter", text)
+        video = ROOT / "videos/stop-collecting-courses"
+        text = voice_cloudflare.read_performance_text(video)
+        self.assertEqual(text, (video / "01_voice/performance.md")
+                         .read_text().strip())
+        self.assertTrue(text.startswith("Stop collecting courses. . ."))
+        self.assertNotIn("#", text)
 
     def test_example_render_if_present(self):
         mp4 = ROOT / "videos/contoh-pertama/05_render/contoh-pertama.mp4"
