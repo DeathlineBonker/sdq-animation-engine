@@ -1,0 +1,138 @@
+# Blueprint & Experiment Log — Studio Animasi ICM
+
+Dokumen ini satu-satunya source of truth (SOT) eksperimen studio
+animasi Henry. Dua salinan yang selalu identik:
+
+1. Repo: `DeathlineBonker/sdq-animation-workspace` file `BLUEPRINT.md`
+   (tempat kerja resmi; semua asset dan keputusan hidup di repo).
+2. Mirror chat: `your_files/blueprint-studio-animasi.md` di workspace
+   Muse, untuk dibaca/dipin Henry di chat.
+
+Aturan sync dua arah: setiap perubahan blueprint ditulis ke kedua
+salinan dalam batch yang sama, lalu hash keduanya dibandingkan.
+Kalau beda, versi repo yang menang dan mirror ditimpa. Blueprint
+diperbarui setiap ada hasil eksperimen, keputusan, atau kegagalan
+baru — bukan di akhir proyek.
+
+Terakhir diperbarui: 2026-12-21.
+
+## Tujuan
+
+Memproduksi animasi beneran (bukan slide teks) dengan workflow lima
+stage Clief Notes, semua asset persist di repo GitHub, computing di
+GitHub Actions, dan setiap stage berhenti untuk review/refine Henry.
+
+## Metodologi (Clief Notes, terverifikasi 2026-12-21)
+
+Brief/script direview sebelum Stage 1, lalu berurutan:
+
+1. **Voice** `01_voice/` — script disetujui jadi `voice.mp3`,
+   didengar penuh melawan script.
+2. **Words** `02_transcript/` — audio jadi `transcript.md` +
+   `words.json` timing per kata; timing ini sumber kebenaran caption.
+3. **Cues** `03_cues/` — storyboard per beat dari frasa bertiming:
+   waktu, kata pemicu, adegan, aksi, kamera, transisi, teks layar.
+   Diapprove sebelum scene.
+4. **Scene** `04_scene/` — adegan deterministik; still frame
+   awal/tengah/akhir tiap beat dicek, perubahan visual harus
+   mendarat pada kata yang dimaksud.
+5. **Render** `05_render/` — MP4 + salinan phone, ditonton penuh
+   dengan suara; masalah dicatat per detik, diperbaiki di stage
+   pemiliknya.
+
+ICM: satu folder satu tugas, kontrak masuk/proses/keluar/cek,
+status review di `STATUS.md` per video, template untuk video baru,
+factory (`_shared`, `_templates`, `_tools`) terpisah dari produk
+(`videos/<nama>/`).
+
+## Keputusan yang sudah diambil
+
+- Repo private `DeathlineBonker/sdq-animation-workspace` adalah
+  tempat kerja. Salinan lokal agent hanya staging; yang tidak
+  ter-commit dianggap belum ada.
+- Scene/render: HyperFrames (HTML/CSS/GSAP, headless Chrome +
+  FFmpeg) di GitHub Actions. Pilihan alat kita, bukan ajaran Skool.
+  Remotion = rute lama/alternatif Skool; canvas buatan tangan
+  ditolak; Sculta bukan alat video; renderer GPU/native ditolak
+  untuk Actions tanpa GPU.
+- Voice Inggris: Cloudflare Workers AI Deepgram Aura-2 (gratis
+  ±3.600 karakter/hari dari alokasi 10.000 neurons). Aura tidak
+  bisa Bahasa Indonesia; konten Indonesia = rekaman Henry atau
+  layanan TTS Indonesia (ElevenLabs opsional, dormant).
+- Words: faster-whisper di Actions, model di cache, bukan di repo.
+- Workflow manual per job (`voice`/`words`/`stills`/`render`/
+  `check`), tidak pernah semua stage sekaligus, tidak jalan saat
+  push. Hasil commit kembali ke repo; artifact hanya salinan unduh.
+- Repo tetap private. Public memberi runner 4 CPU/16 GB gratis
+  (private 2 CPU/8 GB + kuota), tapi semua asset ikut public.
+  Pisah repo mesin public hanya bila bottleneck terbukti dengan
+  angka, dan tidak untuk numpang computing asset private.
+- Contract sebelum eksekusi: file persis + alasan, approve Henry,
+  eksekusi di dalam scope; tambahan = berhenti, contract revisi.
+
+## Yang bekerja (terbukti)
+
+- Fondasi 37 file + contoh: Actions run #1 render hijau 1m51s
+  (install FFmpeg 1m02s, render 21s), artifact 526 KB, hasil
+  commit kembali sebagai LFS pointer. (2026-12-21)
+- Push teks lewat konektor GitHub; upload workflow/biner lewat
+  Chrome Henry; commit-back Actions menyimpan biner ke LFS.
+- Timing caption/beat dibangkitkan mekanis dari `words.json` +
+  `cues.md` oleh `_tools/build_scene.py`; test 5/5 hijau.
+- Stills diambil per beat (awal/tengah/akhir) dari cues.
+
+## Yang gagal / ditolak (jangan diulang)
+
+- Sample 6 detik cuma judul + caption: bukti pipa, bukan animasi.
+  Henry menolak standar itu. Template scene lama hardcoded 6 detik
+  dengan timing dibakar manual — akar masalahnya.
+- Upload biner lewat web GitHub menyimpan file biasa, bukan LFS,
+  meski `.gitattributes` menandai LFS. Jalur LFS yang terbukti:
+  commit-back dari Actions.
+- Konektor GitHub tidak bisa membuat repo (403) dan tidak bisa
+  menulis workflow; dua hal itu lewat Chrome Henry.
+- HyperFrames lokal di mesin Muse menolak cache group-writable;
+  bukti visual template baru menunggu Actions.
+- Chrome extension pernah terbaca Connected di layar Henry tapi
+  offline di sisi Muse; bug dilaporkan 2026-12-21.
+- Run #2 (job voice pilot) queued beberapa menit tanpa sebab
+  terlihat dari daftar run; penyebab harus dibaca dari halaman run,
+  bukan ditebak. Preflight kuota/secret belum ada — itu lubangnya.
+
+## Cara kerja yang direfine (target berikutnya)
+
+Kecepatan: cache instalasi Actions (FFmpeg), kerja paralel untuk
+stage yang tidak saling tergantung, API/konektor menggantikan klik
+Chrome sesudah setup sekali, draft render resolusi rendah untuk
+review dan final hanya sekali.
+
+Kontrol: preflight sebelum job (secret ada, kuota cukup, stage
+sebelumnya diapprove di STATUS.md), validasi mekanis (timing vs
+words.json, beat menutup durasi, FFprobe), dashboard status satu
+file di repo.
+
+Kualitas: perpustakaan rig karakter/gerakan bersama, storyboard
+bergambar per beat sebelum scene, loop kritik visual agent terhadap
+contact sheet sebelum ditunjukkan ke Henry.
+
+Prioritas batch perbaikan berikutnya: (1) cache Actions,
+(2) preflight + dashboard status, (3) rig karakter bersama.
+
+## Status eksperimen sekarang
+
+- Pilot `stop-collecting-courses`: brief/script Inggris diapprove,
+  menunggu voice Aura (gate Stage 1), lalu words, cues, scene +
+  stills, draft, final. Semua file di `videos/stop-collecting-courses/`.
+- Raw footage mode belum ada; contract terpisah bila Henry memilih.
+- Brand/font belum diputuskan; `_shared/brand.md` placeholder jujur.
+- Kuota Actions akun Henry belum dibaca dari akunnya langsung.
+
+## Log eksperimen
+
+| Tanggal | Eksperimen | Hasil | Keputusan |
+|---|---|---|---|
+| 2026-12-21 | Audit Clief Notes Module 1 + Quick Reference | 5 stage terverifikasi | Ikuti persis, repo RinDig bukan sumber stage |
+| 2026-12-21 | Riset HyperFrames vs Remotion vs canvas vs native | HyperFrames paling pas untuk Actions + agent | Pakai HyperFrames Stage 4-5 |
+| 2026-12-21 | Fondasi 37 file + render contoh di Actions | Hijau 1m51s, artifact + LFS commit-back | Pipa terbukti, standar visual ditolak |
+| 2026-12-21 | Audit setup vs workflow | 6 lubang: template caption, cues tipis, stills tetap, status tak di disk, tanpa rig, draft=final | Contract perbaikan dieksekusi, test 5/5 |
+| 2026-12-21 | Pilot Inggris voice Aura | Script approve, job voice queued | Gate Stage 1 menunggu voice |

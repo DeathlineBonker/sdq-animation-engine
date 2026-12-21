@@ -1,0 +1,17 @@
+# Rahasia
+.env
+# Dependensi dan sampah mesin
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+# Model Whisper (hidup di Actions cache)
+models/
+*.bin
+# Salinan staging render (asli persist di 01_voice / node_modules)
+videos/*/04_scene/assets/voice.mp3
+videos/*/04_scene/assets/gsap.min.js
+videos/*/04_scene/.hyperframes/
+# Frame sementara
+*.frames/
+.cache/

@@ -1,0 +1,15 @@
+{
+  "name": "sdq-animation-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Workspace animasi lima stage: Voice, Words, Cues, Scene (HyperFrames), Render.",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "check": "python3 anim.py check",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.58"
+  }
+}

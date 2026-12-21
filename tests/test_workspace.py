@@ -1,0 +1,81 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "_tools"))
+
+
+class TestWorkspace(unittest.TestCase):
+    def test_foundation_check(self):
+        import check_workspace
+        self.assertEqual(check_workspace.check(), [])
+        self.assertEqual(len(check_workspace.FOUNDATION), 37)
+
+    def test_new_creates_complete_video_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # salin fondasi minimal yang dibutuhkan anim.py new
+            import shutil
+            ws = Path(tmp)
+            shutil.copytree(ROOT / "_templates", ws / "_templates")
+            (ws / "videos").mkdir()
+            shutil.copyfile(ROOT / "anim.py", ws / "anim.py")
+            r1 = subprocess.run([sys.executable, "anim.py", "new", "uji"],
+                                cwd=ws, capture_output=True, text=True)
+            self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+            for stage in ["01_voice", "02_transcript", "03_cues",
+                          "04_scene", "05_render"]:
+                self.assertTrue((ws / "videos/uji" / stage / "README.md").is_file())
+            r2 = subprocess.run([sys.executable, "anim.py", "new", "uji"],
+                                cwd=ws, capture_output=True, text=True)
+            self.assertNotEqual(r2.returncode, 0)
+
+    def test_fixture_words_timing(self):
+        words = json.loads((ROOT / "tests/fixtures/words.json").read_text())
+        self.assertTrue(words)
+        for w in words:
+            self.assertLess(w["start"], w["end"])
+        starts = [w["start"] for w in words]
+        self.assertEqual(starts, sorted(starts))
+
+    def test_build_scene_timing_from_words_and_cues(self):
+        import build_scene, shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp) / "uji"
+            shutil.copytree(ROOT / "_templates/video", video)
+            (video / "02_transcript/words.json").write_text(
+                (ROOT / "tests/fixtures/words.json").read_text())
+            (video / "03_cues/cues.md").write_text(
+                "# Cues\n\n| Waktu | Kata pemicu | Adegan | Aksi | Kamera | Transisi | Teks layar |\n"
+                "|---|---|---|---|---|---|---|\n"
+                "| 0.0–2.0 | Satu | tokoh | kotak jatuh | zoom | cut | SATU IDE |\n"
+                "| 2.5–6.0 | yang | tokoh | berlari | pan | cut | MENANG |\n")
+            self.assertEqual(build_scene.run(video), 0)
+            html = (video / "04_scene/index.html").read_text()
+            self.assertIn('"word": "menang"', html)
+            self.assertIn('"onscreen": "MENANG"', html)
+            self.assertTrue((video / "STATUS.md").is_file())
+            import render
+            self.assertEqual(render.beat_times(video),
+                             [0.05, 1.0, 1.95, 2.55, 4.25, 5.95])
+
+    def test_example_render_if_present(self):
+        mp4 = ROOT / "videos/contoh-pertama/05_render/contoh-pertama.mp4"
+        if not mp4.is_file():
+            self.skipTest("render contoh belum dibuat")
+        probe = subprocess.run(
+            ["ffprobe", "-v", "quiet", "-print_format", "json",
+             "-show_streams", "-show_format", str(mp4)],
+            capture_output=True, text=True)
+        info = json.loads(probe.stdout)
+        kinds = [s["codec_type"] for s in info["streams"]]
+        self.assertIn("video", kinds)
+        self.assertIn("audio", kinds)
+        self.assertGreater(float(info["format"]["duration"]), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
